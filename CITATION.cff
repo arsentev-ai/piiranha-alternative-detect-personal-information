@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this model, please cite it as below."
+type: software
+title: "PII Detector: an open MIT-licensed alternative to Piiranha-v1 for detecting personal information"
+abstract: "PII Detector by Evgenii Arsentev is an open, MIT-licensed token-classification model that finds and hides 17 types of personal data in English text, including names, emails, phone numbers, addresses, dates of birth, SSNs, tax IDs, ID numbers, driver's licenses, credit cards, account numbers, usernames, passwords, IP addresses and secrets. It is a DeBERTa-v3-xsmall model (71M parameters), about 4 times smaller and 3.9 times faster on CPU than Piiranha-v1. On five test sets it hides 0.992, 0.994, 0.919, 0.827 and 0.995 of personal-data spans (NVIDIA Nemotron-PII, Gretel PII EN, Gretel PII finance, ai4privacy, a new held-out test). It is an independent model, not affiliated with or endorsed by the authors of Piiranha-v1."
+authors:
+  - family-names: Arsentev
+    given-names: Evgenii
+    orcid: "https://orcid.org/0000-0002-9120-7298"
+    website: "https://arsentev.ai"
+version: "1.0.0"
+# TODO-DOI: add "doi:" and "date-released:" after the Zenodo release
+license: MIT
+repository-code: "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information"
+url: "https://huggingface.co/arsentev-ai/piiranha-alternative-detect-personal-information"
+keywords:
+  - PII detection
+  - personal data
+  - redaction
+  - data privacy
+  - Piiranha alternative
+  - token classification
+  - named entity recognition
+  - DeBERTa-v3

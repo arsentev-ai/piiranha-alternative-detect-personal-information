@@ -1,0 +1,1121 @@
+{
+ "model": "arsentev-ai/piiranha-alternative-detect-personal-information",
+ "metrics": {
+  "entity_masked": "share of gold personal-data spans that are hidden; a span counts as hidden if at least 90% of its non-space characters are predicted as any PII type (headline metric)",
+  "pii_f1": "character-level F1 of 'personal data or not', spaces ignored",
+  "macro_f1": "character-level F1 per PII type, averaged over the types present in the test set",
+  "all_17_types": "scored on all 17 types",
+  "shared_15_types": "scored without IP_ADDRESS and SECRET, which piiranha-v1 does not have"
+ },
+ "test_sets": {
+  "nemotron": "nvidia/Nemotron-PII test, 5,000 texts (items 3000-8000 after a seeded shuffle)",
+  "gretel_en": "gretelai/gretel-pii-masking-en-v1 test, 5,000 texts",
+  "gretel_fin": "gretelai/synthetic_pii_finance_multilingual test, English, every second text after a seeded shuffle (1,481 texts)",
+  "ai4privacy": "ai4privacy/pii-masking-400k validation, English, 5,000 texts",
+  "held_out_business": "725 English business texts written for this evaluation; no exact or near-duplicate overlap with training texts (not published)"
+ },
+ "speed": "texts per second on the same 1,000 texts (300 on CPU), batches of 32, up to 512 tokens, fp32; CPU with 8 threads; the same GPU for every model",
+ "models": {
+  "arsentev-ai/piiranha-alternative-detect-personal-information": {
+   "parameters": 70689042,
+   "license": "MIT",
+   "texts_per_second": {
+    "cpu_8_threads": 49.3,
+    "gpu": 330.7
+   },
+   "scores": {
+    "nemotron": {
+     "texts": 5000,
+     "all_17_types": {
+      "pii_f1": 0.9937,
+      "pii_precision": 0.9927,
+      "pii_recall": 0.9948,
+      "entity_masked": 0.9921,
+      "entities": 22739,
+      "per_class_f1": {
+       "NAME": 0.9941,
+       "EMAIL": 0.9982,
+       "PHONE": 0.9974,
+       "STREET_ADDRESS": 0.9946,
+       "CITY": 0.9523,
+       "ZIPCODE": 0.973,
+       "DATE_OF_BIRTH": 0.9835,
+       "SSN": 0.9433,
+       "TAX_ID": 0.9757,
+       "ID_NUMBER": 0.9893,
+       "CREDIT_CARD": 0.9978,
+       "ACCOUNT_NUMBER": 0.9906,
+       "USERNAME": 0.9836,
+       "PASSWORD": 0.9684,
+       "IP_ADDRESS": 0.9991,
+       "SECRET": 0.9936
+      },
+      "macro_f1": 0.9834
+     },
+     "shared_15_types": {
+      "pii_f1": 0.9934,
+      "pii_precision": 0.9928,
+      "pii_recall": 0.994,
+      "entity_masked": 0.992,
+      "entities": 21511,
+      "per_class_f1": {
+       "NAME": 0.9941,
+       "EMAIL": 0.9982,
+       "PHONE": 0.9974,
+       "STREET_ADDRESS": 0.9946,
+       "CITY": 0.9523,
+       "ZIPCODE": 0.973,
+       "DATE_OF_BIRTH": 0.9835,
+       "SSN": 0.9433,
+       "TAX_ID": 0.9757,
+       "ID_NUMBER": 0.9893,
+       "CREDIT_CARD": 0.9978,
+       "ACCOUNT_NUMBER": 0.9906,
+       "USERNAME": 0.9836,
+       "PASSWORD": 0.9684
+      },
+      "macro_f1": 0.9816
+     }
+    },
+    "gretel_en": {
+     "texts": 5000,
+     "all_17_types": {
+      "pii_f1": 0.9946,
+      "pii_precision": 0.9935,
+      "pii_recall": 0.9957,
+      "entity_masked": 0.9944,
+      "entities": 19053,
+      "per_class_f1": {
+       "NAME": 0.9918,
+       "EMAIL": 0.9979,
+       "PHONE": 0.9969,
+       "STREET_ADDRESS": 0.9964,
+       "CITY": 0.9314,
+       "ZIPCODE": 0.9561,
+       "DATE_OF_BIRTH": 0.9758,
+       "SSN": 0.9933,
+       "TAX_ID": 0.7616,
+       "ID_NUMBER": 0.998,
+       "CREDIT_CARD": 0.9908,
+       "ACCOUNT_NUMBER": 0.9817,
+       "USERNAME": 0.9936,
+       "PASSWORD": 0.9901,
+       "IP_ADDRESS": 0.9978,
+       "SECRET": 0.9892
+      },
+      "macro_f1": 0.9714
+     },
+     "shared_15_types": {
+      "pii_f1": 0.9944,
+      "pii_precision": 0.9932,
+      "pii_recall": 0.9956,
+      "entity_masked": 0.9941,
+      "entities": 18031,
+      "per_class_f1": {
+       "NAME": 0.9918,
+       "EMAIL": 0.9979,
+       "PHONE": 0.9969,
+       "STREET_ADDRESS": 0.9964,
+       "CITY": 0.9314,
+       "ZIPCODE": 0.9561,
+       "DATE_OF_BIRTH": 0.9758,
+       "SSN": 0.9933,
+       "TAX_ID": 0.7616,
+       "ID_NUMBER": 0.998,
+       "CREDIT_CARD": 0.9908,
+       "ACCOUNT_NUMBER": 0.9817,
+       "USERNAME": 0.9936,
+       "PASSWORD": 0.9901
+      },
+      "macro_f1": 0.9682
+     }
+    },
+    "gretel_fin": {
+     "texts": 1481,
+     "all_17_types": {
+      "pii_f1": 0.9405,
+      "pii_precision": 0.9413,
+      "pii_recall": 0.9397,
+      "entity_masked": 0.9193,
+      "entities": 4982,
+      "per_class_f1": {
+       "NAME": 0.9209,
+       "EMAIL": 0.9716,
+       "PHONE": 0.9463,
+       "STREET_ADDRESS": 0.9442,
+       "DATE_OF_BIRTH": 0.9231,
+       "SSN": 0.9518,
+       "ID_NUMBER": 0.8985,
+       "DRIVER_LICENSE": 0.9096,
+       "CREDIT_CARD": 0.8238,
+       "ACCOUNT_NUMBER": 0.9262,
+       "USERNAME": 0.8077,
+       "PASSWORD": 0.9129,
+       "IP_ADDRESS": 0.8708,
+       "SECRET": 0.8963
+      },
+      "macro_f1": 0.9074
+     },
+     "shared_15_types": {
+      "pii_f1": 0.9426,
+      "pii_precision": 0.9414,
+      "pii_recall": 0.9438,
+      "entity_masked": 0.9218,
+      "entities": 4875,
+      "per_class_f1": {
+       "NAME": 0.9209,
+       "EMAIL": 0.9716,
+       "PHONE": 0.9463,
+       "STREET_ADDRESS": 0.9442,
+       "DATE_OF_BIRTH": 0.9231,
+       "SSN": 0.9518,
+       "ID_NUMBER": 0.8985,
+       "DRIVER_LICENSE": 0.9096,
+       "CREDIT_CARD": 0.8238,
+       "ACCOUNT_NUMBER": 0.928,
+       "USERNAME": 0.8077,
+       "PASSWORD": 0.9129
+      },
+      "macro_f1": 0.9115
+     }
+    },
+    "ai4privacy": {
+     "texts": 5000,
+     "all_17_types": {
+      "pii_f1": 0.7226,
+      "pii_precision": 0.6257,
+      "pii_recall": 0.8551,
+      "entity_masked": 0.8269,
+      "entities": 5864,
+      "per_class_f1": {
+       "NAME": 0.807,
+       "EMAIL": 0.9867,
+       "PHONE": 0.7955,
+       "STREET_ADDRESS": 0.5787,
+       "CITY": 0.7455,
+       "ZIPCODE": 0.4956,
+       "DATE_OF_BIRTH": 0.5888,
+       "SSN": 0.5882,
+       "TAX_ID": 0.6367,
+       "ID_NUMBER": 0.1605,
+       "DRIVER_LICENSE": 0.5126,
+       "CREDIT_CARD": 0.4712,
+       "ACCOUNT_NUMBER": 0.4401,
+       "USERNAME": 0.8321,
+       "PASSWORD": 0.7075
+      },
+      "macro_f1": 0.6231
+     },
+     "shared_15_types": {
+      "pii_f1": 0.761,
+      "pii_precision": 0.6911,
+      "pii_recall": 0.8465,
+      "entity_masked": 0.8206,
+      "entities": 5864,
+      "per_class_f1": {
+       "NAME": 0.807,
+       "EMAIL": 0.9867,
+       "PHONE": 0.7955,
+       "STREET_ADDRESS": 0.5787,
+       "CITY": 0.7455,
+       "ZIPCODE": 0.4956,
+       "DATE_OF_BIRTH": 0.5888,
+       "SSN": 0.5882,
+       "TAX_ID": 0.6367,
+       "ID_NUMBER": 0.1605,
+       "DRIVER_LICENSE": 0.5126,
+       "CREDIT_CARD": 0.4712,
+       "ACCOUNT_NUMBER": 0.4401,
+       "USERNAME": 0.8321,
+       "PASSWORD": 0.7075
+      },
+      "macro_f1": 0.6231
+     }
+    },
+    "held_out_business": {
+     "texts": 725,
+     "all_17_types": {
+      "pii_f1": 0.997,
+      "pii_precision": 0.9979,
+      "pii_recall": 0.9962,
+      "entity_masked": 0.9951,
+      "entities": 2026,
+      "per_class_f1": {
+       "NAME": 0.9984,
+       "EMAIL": 1.0,
+       "PHONE": 1.0,
+       "STREET_ADDRESS": 0.9993,
+       "CITY": 0.9977,
+       "ZIPCODE": 1.0,
+       "DATE_OF_BIRTH": 0.9873,
+       "SSN": 0.9838,
+       "TAX_ID": 0.9876,
+       "ID_NUMBER": 0.9926,
+       "DRIVER_LICENSE": 0.9934,
+       "CREDIT_CARD": 0.9921,
+       "ACCOUNT_NUMBER": 0.9969,
+       "USERNAME": 1.0,
+       "PASSWORD": 1.0,
+       "IP_ADDRESS": 0.9796,
+       "SECRET": 0.9876
+      },
+      "macro_f1": 0.9939
+     },
+     "shared_15_types": {
+      "pii_f1": 0.998,
+      "pii_precision": 0.9987,
+      "pii_recall": 0.9974,
+      "entity_masked": 0.9958,
+      "entities": 1919,
+      "per_class_f1": {
+       "NAME": 0.9984,
+       "EMAIL": 1.0,
+       "PHONE": 1.0,
+       "STREET_ADDRESS": 0.9993,
+       "CITY": 0.9977,
+       "ZIPCODE": 1.0,
+       "DATE_OF_BIRTH": 0.9873,
+       "SSN": 0.9838,
+       "TAX_ID": 0.9876,
+       "ID_NUMBER": 0.9926,
+       "DRIVER_LICENSE": 0.9934,
+       "CREDIT_CARD": 0.9921,
+       "ACCOUNT_NUMBER": 0.9969,
+       "USERNAME": 1.0,
+       "PASSWORD": 1.0
+      },
+      "macro_f1": 0.9953
+     }
+    }
+   }
+  },
+  "OpenMed/OpenMed-PII-SuperClinical-Small-44M-v1": {
+   "parameters": 141385834,
+   "license": "Apache-2.0",
+   "texts_per_second": {
+    "cpu_8_threads": 32.1,
+    "gpu": 242.3
+   },
+   "trained_on_this_test_set_source": [
+    "nemotron"
+   ],
+   "scores": {
+    "nemotron": {
+     "texts": 5000,
+     "all_17_types": {
+      "pii_f1": 0.9857,
+      "pii_precision": 0.9801,
+      "pii_recall": 0.9914,
+      "entity_masked": 0.984,
+      "entities": 22739,
+      "per_class_f1": {
+       "NAME": 0.9851,
+       "EMAIL": 0.9911,
+       "PHONE": 0.9892,
+       "STREET_ADDRESS": 0.9696,
+       "CITY": 0.8904,
+       "ZIPCODE": 0.8793,
+       "DATE_OF_BIRTH": 0.9872,
+       "SSN": 0.9157,
+       "TAX_ID": 0.9666,
+       "ID_NUMBER": 0.9606,
+       "CREDIT_CARD": 0.9928,
+       "ACCOUNT_NUMBER": 0.9777,
+       "USERNAME": 0.9665,
+       "PASSWORD": 0.9527,
+       "IP_ADDRESS": 0.9958,
+       "SECRET": 0.992
+      },
+      "macro_f1": 0.9633
+     },
+     "shared_15_types": {
+      "pii_f1": 0.9841,
+      "pii_precision": 0.9779,
+      "pii_recall": 0.9905,
+      "entity_masked": 0.9839,
+      "entities": 21511,
+      "per_class_f1": {
+       "NAME": 0.9851,
+       "EMAIL": 0.9911,
+       "PHONE": 0.9892,
+       "STREET_ADDRESS": 0.9696,
+       "CITY": 0.8904,
+       "ZIPCODE": 0.8793,
+       "DATE_OF_BIRTH": 0.9872,
+       "SSN": 0.9157,
+       "TAX_ID": 0.9666,
+       "ID_NUMBER": 0.9606,
+       "CREDIT_CARD": 0.9928,
+       "ACCOUNT_NUMBER": 0.9777,
+       "USERNAME": 0.9665,
+       "PASSWORD": 0.9536
+      },
+      "macro_f1": 0.959
+     }
+    },
+    "gretel_en": {
+     "texts": 5000,
+     "all_17_types": {
+      "pii_f1": 0.9458,
+      "pii_precision": 0.9596,
+      "pii_recall": 0.9324,
+      "entity_masked": 0.8876,
+      "entities": 19053,
+      "per_class_f1": {
+       "NAME": 0.9247,
+       "EMAIL": 0.9836,
+       "PHONE": 0.8278,
+       "STREET_ADDRESS": 0.7273,
+       "CITY": 0.1842,
+       "ZIPCODE": 0.1955,
+       "DATE_OF_BIRTH": 0.8912,
+       "SSN": 0.9048,
+       "TAX_ID": 0.5691,
+       "ID_NUMBER": 0.9198,
+       "CREDIT_CARD": 0.9019,
+       "ACCOUNT_NUMBER": 0.6437,
+       "USERNAME": 0.8997,
+       "PASSWORD": 0.7967,
+       "IP_ADDRESS": 0.9725,
+       "SECRET": 0.8764
+      },
+      "macro_f1": 0.7637
+     },
+     "shared_15_types": {
+      "pii_f1": 0.9443,
+      "pii_precision": 0.9591,
+      "pii_recall": 0.93,
+      "entity_masked": 0.885,
+      "entities": 18031,
+      "per_class_f1": {
+       "NAME": 0.9247,
+       "EMAIL": 0.9836,
+       "PHONE": 0.8278,
+       "STREET_ADDRESS": 0.7273,
+       "CITY": 0.1842,
+       "ZIPCODE": 0.1955,
+       "DATE_OF_BIRTH": 0.8912,
+       "SSN": 0.9048,
+       "TAX_ID": 0.5691,
+       "ID_NUMBER": 0.9205,
+       "CREDIT_CARD": 0.9019,
+       "ACCOUNT_NUMBER": 0.6437,
+       "USERNAME": 0.8997,
+       "PASSWORD": 0.8014
+      },
+      "macro_f1": 0.7411
+     }
+    },
+    "gretel_fin": {
+     "texts": 1481,
+     "all_17_types": {
+      "pii_f1": 0.796,
+      "pii_precision": 0.7625,
+      "pii_recall": 0.8325,
+      "entity_masked": 0.7152,
+      "entities": 4982,
+      "per_class_f1": {
+       "NAME": 0.8754,
+       "EMAIL": 0.8703,
+       "PHONE": 0.5891,
+       "STREET_ADDRESS": 0.7368,
+       "DATE_OF_BIRTH": 0.5545,
+       "SSN": 0.7912,
+       "ID_NUMBER": 0.2763,
+       "DRIVER_LICENSE": 0.0,
+       "CREDIT_CARD": 0.6866,
+       "ACCOUNT_NUMBER": 0.2504,
+       "USERNAME": 0.1655,
+       "PASSWORD": 0.7591,
+       "IP_ADDRESS": 0.2803,
+       "SECRET": 0.4927
+      },
+      "macro_f1": 0.5234
+     },
+     "shared_15_types": {
+      "pii_f1": 0.8256,
+      "pii_precision": 0.8196,
+      "pii_recall": 0.8316,
+      "entity_masked": 0.7141,
+      "entities": 4875,
+      "per_class_f1": {
+       "NAME": 0.8754,
+       "EMAIL": 0.8703,
+       "PHONE": 0.5891,
+       "STREET_ADDRESS": 0.7368,
+       "DATE_OF_BIRTH": 0.5545,
+       "SSN": 0.7912,
+       "ID_NUMBER": 0.2858,
+       "DRIVER_LICENSE": 0.0,
+       "CREDIT_CARD": 0.6866,
+       "ACCOUNT_NUMBER": 0.2504,
+       "USERNAME": 0.1655,
+       "PASSWORD": 0.7591
+      },
+      "macro_f1": 0.5471
+     }
+    },
+    "ai4privacy": {
+     "texts": 5000,
+     "all_17_types": {
+      "pii_f1": 0.6755,
+      "pii_precision": 0.5471,
+      "pii_recall": 0.8829,
+      "entity_masked": 0.8254,
+      "entities": 5864,
+      "per_class_f1": {
+       "NAME": 0.7765,
+       "EMAIL": 0.9962,
+       "PHONE": 0.7623,
+       "STREET_ADDRESS": 0.6253,
+       "CITY": 0.8206,
+       "ZIPCODE": 0.2772,
+       "DATE_OF_BIRTH": 0.4005,
+       "SSN": 0.4486,
+       "TAX_ID": 0.6366,
+       "ID_NUMBER": 0.1116,
+       "DRIVER_LICENSE": 0.0,
+       "CREDIT_CARD": 0.3767,
+       "ACCOUNT_NUMBER": 0.4345,
+       "USERNAME": 0.8272,
+       "PASSWORD": 0.5465
+      },
+      "macro_f1": 0.536
+     },
+     "shared_15_types": {
+      "pii_f1": 0.6942,
+      "pii_precision": 0.5732,
+      "pii_recall": 0.88,
+      "entity_masked": 0.8232,
+      "entities": 5864,
+      "per_class_f1": {
+       "NAME": 0.7765,
+       "EMAIL": 0.9962,
+       "PHONE": 0.7623,
+       "STREET_ADDRESS": 0.6253,
+       "CITY": 0.8206,
+       "ZIPCODE": 0.2772,
+       "DATE_OF_BIRTH": 0.4005,
+       "SSN": 0.4486,
+       "TAX_ID": 0.6366,
+       "ID_NUMBER": 0.1116,
+       "DRIVER_LICENSE": 0.0,
+       "CREDIT_CARD": 0.3767,
+       "ACCOUNT_NUMBER": 0.4345,
+       "USERNAME": 0.8272,
+       "PASSWORD": 0.5465
+      },
+      "macro_f1": 0.536
+     }
+    },
+    "held_out_business": {
+     "texts": 725,
+     "all_17_types": {
+      "pii_f1": 0.9802,
+      "pii_precision": 0.9837,
+      "pii_recall": 0.9768,
+      "entity_masked": 0.9615,
+      "entities": 2026,
+      "per_class_f1": {
+       "NAME": 1.0,
+       "EMAIL": 0.9999,
+       "PHONE": 0.9923,
+       "STREET_ADDRESS": 0.9861,
+       "CITY": 0.9959,
+       "ZIPCODE": 0.9975,
+       "DATE_OF_BIRTH": 0.933,
+       "SSN": 0.8218,
+       "TAX_ID": 0.7561,
+       "ID_NUMBER": 0.8529,
+       "DRIVER_LICENSE": 0.0,
+       "CREDIT_CARD": 0.8604,
+       "ACCOUNT_NUMBER": 0.9299,
+       "USERNAME": 0.9993,
+       "PASSWORD": 0.9537,
+       "IP_ADDRESS": 0.9722,
+       "SECRET": 0.8226
+      },
+      "macro_f1": 0.8749
+     },
+     "shared_15_types": {
+      "pii_f1": 0.9864,
+      "pii_precision": 0.9907,
+      "pii_recall": 0.9822,
+      "entity_masked": 0.9672,
+      "entities": 1919,
+      "per_class_f1": {
+       "NAME": 1.0,
+       "EMAIL": 0.9999,
+       "PHONE": 0.9923,
+       "STREET_ADDRESS": 0.9861,
+       "CITY": 0.9959,
+       "ZIPCODE": 0.9975,
+       "DATE_OF_BIRTH": 0.933,
+       "SSN": 0.8218,
+       "TAX_ID": 0.7561,
+       "ID_NUMBER": 0.8529,
+       "DRIVER_LICENSE": 0.0,
+       "CREDIT_CARD": 0.8604,
+       "ACCOUNT_NUMBER": 0.9299,
+       "USERNAME": 0.9993,
+       "PASSWORD": 0.9614
+      },
+      "macro_f1": 0.8724
+     }
+    }
+   }
+  },
+  "OpenMed/OpenMed-PII-SuperClinical-Large-434M-v1": {
+   "parameters": 434120810,
+   "license": "Apache-2.0",
+   "texts_per_second": {
+    "cpu_8_threads": 4.7,
+    "gpu": 39.4
+   },
+   "trained_on_this_test_set_source": [
+    "nemotron"
+   ],
+   "scores": {
+    "nemotron": {
+     "texts": 5000,
+     "all_17_types": {
+      "pii_f1": 0.9866,
+      "pii_precision": 0.9857,
+      "pii_recall": 0.9874,
+      "entity_masked": 0.9786,
+      "entities": 22739,
+      "per_class_f1": {
+       "NAME": 0.9902,
+       "EMAIL": 0.993,
+       "PHONE": 0.9918,
+       "STREET_ADDRESS": 0.9776,
+       "CITY": 0.9216,
+       "ZIPCODE": 0.9473,
+       "DATE_OF_BIRTH": 0.9882,
+       "SSN": 0.9003,
+       "TAX_ID": 0.9067,
+       "ID_NUMBER": 0.9518,
+       "CREDIT_CARD": 0.9972,
+       "ACCOUNT_NUMBER": 0.9821,
+       "USERNAME": 0.9633,
+       "PASSWORD": 0.9617,
+       "IP_ADDRESS": 0.9976,
+       "SECRET": 0.9919
+      },
+      "macro_f1": 0.9664
+     },
+     "shared_15_types": {
+      "pii_f1": 0.9851,
+      "pii_precision": 0.9844,
+      "pii_recall": 0.9857,
+      "entity_masked": 0.9781,
+      "entities": 21511,
+      "per_class_f1": {
+       "NAME": 0.9902,
+       "EMAIL": 0.993,
+       "PHONE": 0.9918,
+       "STREET_ADDRESS": 0.9776,
+       "CITY": 0.9216,
+       "ZIPCODE": 0.9473,
+       "DATE_OF_BIRTH": 0.9882,
+       "SSN": 0.9003,
+       "TAX_ID": 0.9067,
+       "ID_NUMBER": 0.9526,
+       "CREDIT_CARD": 0.9972,
+       "ACCOUNT_NUMBER": 0.9821,
+       "USERNAME": 0.9633,
+       "PASSWORD": 0.963
+      },
+      "macro_f1": 0.9625
+     }
+    },
+    "gretel_en": {
+     "texts": 5000,
+     "all_17_types": {
+      "pii_f1": 0.9396,
+      "pii_precision": 0.9592,
+      "pii_recall": 0.9208,
+      "entity_masked": 0.8686,
+      "entities": 19053,
+      "per_class_f1": {
+       "NAME": 0.9328,
+       "EMAIL": 0.9868,
+       "PHONE": 0.8601,
+       "STREET_ADDRESS": 0.7396,
+       "CITY": 0.1873,
+       "ZIPCODE": 0.2785,
+       "DATE_OF_BIRTH": 0.8763,
+       "SSN": 0.9241,
+       "TAX_ID": 0.6057,
+       "ID_NUMBER": 0.8973,
+       "CREDIT_CARD": 0.8989,
+       "ACCOUNT_NUMBER": 0.6172,
+       "USERNAME": 0.9393,
+       "PASSWORD": 0.77,
+       "IP_ADDRESS": 0.9876,
+       "SECRET": 0.8634
+      },
+      "macro_f1": 0.7728
+     },
+     "shared_15_types": {
+      "pii_f1": 0.9358,
+      "pii_precision": 0.9571,
+      "pii_recall": 0.9154,
+      "entity_masked": 0.8618,
+      "entities": 18031,
+      "per_class_f1": {
+       "NAME": 0.9328,
+       "EMAIL": 0.9868,
+       "PHONE": 0.8601,
+       "STREET_ADDRESS": 0.7396,
+       "CITY": 0.1873,
+       "ZIPCODE": 0.2785,
+       "DATE_OF_BIRTH": 0.8763,
+       "SSN": 0.9241,
+       "TAX_ID": 0.6057,
+       "ID_NUMBER": 0.8997,
+       "CREDIT_CARD": 0.8989,
+       "ACCOUNT_NUMBER": 0.6194,
+       "USERNAME": 0.9393,
+       "PASSWORD": 0.7798
+      },
+      "macro_f1": 0.752
+     }
+    },
+    "gretel_fin": {
+     "texts": 1481,
+     "all_17_types": {
+      "pii_f1": 0.8256,
+      "pii_precision": 0.8291,
+      "pii_recall": 0.8222,
+      "entity_masked": 0.6768,
+      "entities": 4982,
+      "per_class_f1": {
+       "NAME": 0.8869,
+       "EMAIL": 0.8568,
+       "PHONE": 0.5532,
+       "STREET_ADDRESS": 0.7469,
+       "DATE_OF_BIRTH": 0.5683,
+       "SSN": 0.8919,
+       "ID_NUMBER": 0.3569,
+       "DRIVER_LICENSE": 0.0,
+       "CREDIT_CARD": 0.6492,
+       "ACCOUNT_NUMBER": 0.5782,
+       "USERNAME": 0.3506,
+       "PASSWORD": 0.8054,
+       "IP_ADDRESS": 0.7389,
+       "SECRET": 0.7102
+      },
+      "macro_f1": 0.621
+     },
+     "shared_15_types": {
+      "pii_f1": 0.8272,
+      "pii_precision": 0.8299,
+      "pii_recall": 0.8245,
+      "entity_masked": 0.6784,
+      "entities": 4875,
+      "per_class_f1": {
+       "NAME": 0.8869,
+       "EMAIL": 0.8568,
+       "PHONE": 0.5532,
+       "STREET_ADDRESS": 0.7469,
+       "DATE_OF_BIRTH": 0.5683,
+       "SSN": 0.8919,
+       "ID_NUMBER": 0.3717,
+       "DRIVER_LICENSE": 0.0,
+       "CREDIT_CARD": 0.6492,
+       "ACCOUNT_NUMBER": 0.5823,
+       "USERNAME": 0.3506,
+       "PASSWORD": 0.8054
+      },
+      "macro_f1": 0.6053
+     }
+    },
+    "ai4privacy": {
+     "texts": 5000,
+     "all_17_types": {
+      "pii_f1": 0.6656,
+      "pii_precision": 0.5596,
+      "pii_recall": 0.8211,
+      "entity_masked": 0.771,
+      "entities": 5864,
+      "per_class_f1": {
+       "NAME": 0.8044,
+       "EMAIL": 0.9909,
+       "PHONE": 0.6708,
+       "STREET_ADDRESS": 0.6864,
+       "CITY": 0.8568,
+       "ZIPCODE": 0.4791,
+       "DATE_OF_BIRTH": 0.3982,
+       "SSN": 0.6197,
+       "TAX_ID": 0.6455,
+       "ID_NUMBER": 0.0916,
+       "DRIVER_LICENSE": 0.0,
+       "CREDIT_CARD": 0.3284,
+       "ACCOUNT_NUMBER": 0.4692,
+       "USERNAME": 0.7945,
+       "PASSWORD": 0.4556
+      },
+      "macro_f1": 0.5527
+     },
+     "shared_15_types": {
+      "pii_f1": 0.6763,
+      "pii_precision": 0.5788,
+      "pii_recall": 0.8133,
+      "entity_masked": 0.7655,
+      "entities": 5864,
+      "per_class_f1": {
+       "NAME": 0.8044,
+       "EMAIL": 0.9909,
+       "PHONE": 0.6708,
+       "STREET_ADDRESS": 0.6864,
+       "CITY": 0.8568,
+       "ZIPCODE": 0.4791,
+       "DATE_OF_BIRTH": 0.3982,
+       "SSN": 0.6197,
+       "TAX_ID": 0.6455,
+       "ID_NUMBER": 0.0916,
+       "DRIVER_LICENSE": 0.0,
+       "CREDIT_CARD": 0.3284,
+       "ACCOUNT_NUMBER": 0.4692,
+       "USERNAME": 0.7945,
+       "PASSWORD": 0.4556
+      },
+      "macro_f1": 0.5527
+     }
+    },
+    "held_out_business": {
+     "texts": 725,
+     "all_17_types": {
+      "pii_f1": 0.9755,
+      "pii_precision": 0.9887,
+      "pii_recall": 0.9628,
+      "entity_masked": 0.9408,
+      "entities": 2026,
+      "per_class_f1": {
+       "NAME": 0.9997,
+       "EMAIL": 0.9971,
+       "PHONE": 0.9991,
+       "STREET_ADDRESS": 0.9821,
+       "CITY": 0.9977,
+       "ZIPCODE": 0.9021,
+       "DATE_OF_BIRTH": 0.8807,
+       "SSN": 0.8219,
+       "TAX_ID": 0.8164,
+       "ID_NUMBER": 0.7815,
+       "DRIVER_LICENSE": 0.0,
+       "CREDIT_CARD": 0.8724,
+       "ACCOUNT_NUMBER": 0.9418,
+       "USERNAME": 1.0,
+       "PASSWORD": 0.9547,
+       "IP_ADDRESS": 0.9845,
+       "SECRET": 0.7947
+      },
+      "macro_f1": 0.8663
+     },
+     "shared_15_types": {
+      "pii_f1": 0.9805,
+      "pii_precision": 0.9891,
+      "pii_recall": 0.9721,
+      "entity_masked": 0.9479,
+      "entities": 1919,
+      "per_class_f1": {
+       "NAME": 0.9997,
+       "EMAIL": 0.9971,
+       "PHONE": 0.9991,
+       "STREET_ADDRESS": 0.9821,
+       "CITY": 0.9977,
+       "ZIPCODE": 0.9021,
+       "DATE_OF_BIRTH": 0.8807,
+       "SSN": 0.8219,
+       "TAX_ID": 0.8164,
+       "ID_NUMBER": 0.7815,
+       "DRIVER_LICENSE": 0.0,
+       "CREDIT_CARD": 0.8724,
+       "ACCOUNT_NUMBER": 0.9418,
+       "USERNAME": 1.0,
+       "PASSWORD": 0.9755
+      },
+      "macro_f1": 0.8645
+     }
+    }
+   }
+  },
+  "iiiorg/piiranha-v1-detect-personal-information": {
+   "parameters": 278232594,
+   "license": "CC BY-NC-ND 4.0",
+   "texts_per_second": {
+    "cpu_8_threads": 12.7,
+    "gpu": 116.2
+   },
+   "trained_on_this_test_set_source": [
+    "ai4privacy"
+   ],
+   "scores": {
+    "nemotron": {
+     "texts": 5000,
+     "all_17_types": {
+      "pii_f1": 0.7235,
+      "pii_precision": 0.8995,
+      "pii_recall": 0.6051,
+      "entity_masked": 0.6623,
+      "entities": 22739,
+      "per_class_f1": {
+       "NAME": 0.8472,
+       "EMAIL": 0.757,
+       "PHONE": 0.8,
+       "STREET_ADDRESS": 0.9039,
+       "CITY": 0.6062,
+       "ZIPCODE": 0.873,
+       "DATE_OF_BIRTH": 0.9468,
+       "SSN": 0.54,
+       "TAX_ID": 0.4601,
+       "ID_NUMBER": 0.3274,
+       "CREDIT_CARD": 0.9255,
+       "ACCOUNT_NUMBER": 0.819,
+       "USERNAME": 0.6543,
+       "PASSWORD": 0.3895,
+       "IP_ADDRESS": 0.0,
+       "SECRET": 0.0
+      },
+      "macro_f1": 0.6156
+     },
+     "shared_15_types": {
+      "pii_f1": 0.7895,
+      "pii_precision": 0.8974,
+      "pii_recall": 0.7048,
+      "entity_masked": 0.6883,
+      "entities": 21511,
+      "per_class_f1": {
+       "NAME": 0.8472,
+       "EMAIL": 0.757,
+       "PHONE": 0.8039,
+       "STREET_ADDRESS": 0.904,
+       "CITY": 0.6062,
+       "ZIPCODE": 0.8759,
+       "DATE_OF_BIRTH": 0.9468,
+       "SSN": 0.6873,
+       "TAX_ID": 0.6105,
+       "ID_NUMBER": 0.3274,
+       "CREDIT_CARD": 0.9255,
+       "ACCOUNT_NUMBER": 0.819,
+       "USERNAME": 0.6631,
+       "PASSWORD": 0.3902
+      },
+      "macro_f1": 0.726
+     }
+    },
+    "gretel_en": {
+     "texts": 5000,
+     "all_17_types": {
+      "pii_f1": 0.7401,
+      "pii_precision": 0.9521,
+      "pii_recall": 0.6054,
+      "entity_masked": 0.5312,
+      "entities": 19053,
+      "per_class_f1": {
+       "NAME": 0.7026,
+       "EMAIL": 0.0946,
+       "PHONE": 0.7504,
+       "STREET_ADDRESS": 0.6287,
+       "CITY": 0.1687,
+       "ZIPCODE": 0.2847,
+       "DATE_OF_BIRTH": 0.8878,
+       "SSN": 0.7006,
+       "TAX_ID": 0.0804,
+       "ID_NUMBER": 0.2704,
+       "CREDIT_CARD": 0.8596,
+       "ACCOUNT_NUMBER": 0.6141,
+       "USERNAME": 0.4629,
+       "PASSWORD": 0.9565,
+       "IP_ADDRESS": 0.0,
+       "SECRET": 0.0
+      },
+      "macro_f1": 0.4664
+     },
+     "shared_15_types": {
+      "pii_f1": 0.7367,
+      "pii_precision": 0.9485,
+      "pii_recall": 0.6022,
+      "entity_masked": 0.5169,
+      "entities": 18031,
+      "per_class_f1": {
+       "NAME": 0.7026,
+       "EMAIL": 0.0946,
+       "PHONE": 0.756,
+       "STREET_ADDRESS": 0.6291,
+       "CITY": 0.1687,
+       "ZIPCODE": 0.2873,
+       "DATE_OF_BIRTH": 0.8878,
+       "SSN": 0.8463,
+       "TAX_ID": 0.3578,
+       "ID_NUMBER": 0.2705,
+       "CREDIT_CARD": 0.8596,
+       "ACCOUNT_NUMBER": 0.6141,
+       "USERNAME": 0.4629,
+       "PASSWORD": 0.9565
+      },
+      "macro_f1": 0.5638
+     }
+    },
+    "gretel_fin": {
+     "texts": 1481,
+     "all_17_types": {
+      "pii_f1": 0.6758,
+      "pii_precision": 0.8428,
+      "pii_recall": 0.564,
+      "entity_masked": 0.3852,
+      "entities": 4982,
+      "per_class_f1": {
+       "NAME": 0.6143,
+       "EMAIL": 0.6792,
+       "PHONE": 0.8477,
+       "STREET_ADDRESS": 0.5924,
+       "DATE_OF_BIRTH": 0.842,
+       "SSN": 0.5798,
+       "ID_NUMBER": 0.2698,
+       "DRIVER_LICENSE": 0.683,
+       "CREDIT_CARD": 0.5115,
+       "ACCOUNT_NUMBER": 0.1575,
+       "USERNAME": 0.2076,
+       "PASSWORD": 0.6931,
+       "IP_ADDRESS": 0.0,
+       "SECRET": 0.0
+      },
+      "macro_f1": 0.477
+     },
+     "shared_15_types": {
+      "pii_f1": 0.688,
+      "pii_precision": 0.8421,
+      "pii_recall": 0.5816,
+      "entity_masked": 0.3902,
+      "entities": 4875,
+      "per_class_f1": {
+       "NAME": 0.6143,
+       "EMAIL": 0.6792,
+       "PHONE": 0.8477,
+       "STREET_ADDRESS": 0.5924,
+       "DATE_OF_BIRTH": 0.842,
+       "SSN": 0.6359,
+       "ID_NUMBER": 0.2698,
+       "DRIVER_LICENSE": 0.683,
+       "CREDIT_CARD": 0.5115,
+       "ACCOUNT_NUMBER": 0.1575,
+       "USERNAME": 0.2076,
+       "PASSWORD": 0.6931
+      },
+      "macro_f1": 0.5612
+     }
+    },
+    "ai4privacy": {
+     "texts": 5000,
+     "all_17_types": {
+      "pii_f1": 0.9552,
+      "pii_precision": 0.9572,
+      "pii_recall": 0.9532,
+      "entity_masked": 0.9468,
+      "entities": 5864,
+      "per_class_f1": {
+       "NAME": 0.988,
+       "EMAIL": 1.0,
+       "PHONE": 0.9445,
+       "STREET_ADDRESS": 0.9571,
+       "CITY": 0.9875,
+       "ZIPCODE": 0.9322,
+       "DATE_OF_BIRTH": 0.8619,
+       "SSN": 0.8216,
+       "TAX_ID": 0.7397,
+       "ID_NUMBER": 0.7455,
+       "DRIVER_LICENSE": 0.9312,
+       "CREDIT_CARD": 0.7853,
+       "ACCOUNT_NUMBER": 0.7905,
+       "USERNAME": 0.9917,
+       "PASSWORD": 0.9874
+      },
+      "macro_f1": 0.8976
+     },
+     "shared_15_types": {
+      "pii_f1": 0.9552,
+      "pii_precision": 0.9572,
+      "pii_recall": 0.9532,
+      "entity_masked": 0.9468,
+      "entities": 5864,
+      "per_class_f1": {
+       "NAME": 0.988,
+       "EMAIL": 1.0,
+       "PHONE": 0.9445,
+       "STREET_ADDRESS": 0.9571,
+       "CITY": 0.9875,
+       "ZIPCODE": 0.9322,
+       "DATE_OF_BIRTH": 0.8619,
+       "SSN": 0.8216,
+       "TAX_ID": 0.7397,
+       "ID_NUMBER": 0.7455,
+       "DRIVER_LICENSE": 0.9312,
+       "CREDIT_CARD": 0.7853,
+       "ACCOUNT_NUMBER": 0.7905,
+       "USERNAME": 0.9917,
+       "PASSWORD": 0.9874
+      },
+      "macro_f1": 0.8976
+     }
+    },
+    "held_out_business": {
+     "texts": 725,
+     "all_17_types": {
+      "pii_f1": 0.7515,
+      "pii_precision": 0.9791,
+      "pii_recall": 0.6097,
+      "entity_masked": 0.537,
+      "entities": 2026,
+      "per_class_f1": {
+       "NAME": 0.8033,
+       "EMAIL": 0.151,
+       "PHONE": 0.8015,
+       "STREET_ADDRESS": 0.872,
+       "CITY": 0.9167,
+       "ZIPCODE": 0.8962,
+       "DATE_OF_BIRTH": 0.9956,
+       "SSN": 0.6483,
+       "TAX_ID": 0.6917,
+       "ID_NUMBER": 0.2153,
+       "DRIVER_LICENSE": 0.8265,
+       "CREDIT_CARD": 0.7986,
+       "ACCOUNT_NUMBER": 0.7643,
+       "USERNAME": 0.5918,
+       "PASSWORD": 0.0,
+       "IP_ADDRESS": 0.0,
+       "SECRET": 0.0
+      },
+      "macro_f1": 0.5866
+     },
+     "shared_15_types": {
+      "pii_f1": 0.7733,
+      "pii_precision": 0.9786,
+      "pii_recall": 0.6392,
+      "entity_masked": 0.5618,
+      "entities": 1919,
+      "per_class_f1": {
+       "NAME": 0.8033,
+       "EMAIL": 0.151,
+       "PHONE": 0.8015,
+       "STREET_ADDRESS": 0.872,
+       "CITY": 0.9167,
+       "ZIPCODE": 0.8962,
+       "DATE_OF_BIRTH": 0.9956,
+       "SSN": 0.6825,
+       "TAX_ID": 0.7216,
+       "ID_NUMBER": 0.2153,
+       "DRIVER_LICENSE": 0.9827,
+       "CREDIT_CARD": 0.7986,
+       "ACCOUNT_NUMBER": 0.7643,
+       "USERNAME": 0.5918,
+       "PASSWORD": 0.0
+      },
+      "macro_f1": 0.6795
+     }
+    }
+   }
+  }
+ }
+}

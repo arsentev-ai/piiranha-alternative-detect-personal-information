@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="Model size in millions of parameters and CPU speed in texts per second for four PII models">
+<rect x="0.5" y="0.5" width="879" height="299" rx="12" fill="#ffffff" stroke="#d8dee4"/>
+<text x="32" y="44" font-size="19" font-weight="700" fill="#1f2328">Size</text>
+<text x="32" y="68" font-size="13" fill="#59636e">million parameters, lower is better</text>
+<text x="32" y="111" font-size="14" font-weight="700" fill="#1f2328">This model</text>
+<path d="M182,98 H207.8464844 Q211.8464844,98 211.8464844,102 V112 Q211.8464844,116 207.8464844,116 H182 Z" fill="#2a78d6"/>
+<text x="219.8" y="112" font-size="13.5" font-weight="700" fill="#1f2328">71M</text>
+<text x="32" y="157" font-size="14" font-weight="500" fill="#59636e">OpenMed PII Small</text>
+<path d="M182,144 H237.6962410222222 Q241.6962410222222,144 241.6962410222222,148 V158 Q241.6962410222222,162 237.6962410222222,162 H182 Z" fill="#b4bcc6"/>
+<text x="249.7" y="158" font-size="13.5" font-weight="400" fill="#59636e">141M</text>
+<text x="32" y="203" font-size="14" font-weight="500" fill="#59636e">Piiranha-v1</text>
+<path d="M182,190 H295.4759841333333 Q299.4759841333333,190 299.4759841333333,194 V204 Q299.4759841333333,208 295.4759841333333,208 H182 Z" fill="#b4bcc6"/>
+<text x="307.5" y="204" font-size="13.5" font-weight="400" fill="#59636e">278M</text>
+<text x="32" y="249" font-size="14" font-weight="500" fill="#59636e">OpenMed PII Large</text>
+<path d="M182,236 H361.2954531111111 Q365.2954531111111,236 365.2954531111111,240 V250 Q365.2954531111111,254 361.2954531111111,254 H182 Z" fill="#b4bcc6"/>
+<text x="373.3" y="250" font-size="13.5" font-weight="400" fill="#59636e">434M</text>
+<text x="464" y="44" font-size="19" font-weight="700" fill="#1f2328">CPU speed</text>
+<text x="464" y="68" font-size="13" fill="#59636e">texts per second, 8 threads, higher is better</text>
+<text x="464" y="111" font-size="14" font-weight="700" fill="#1f2328">This model</text>
+<path d="M614,98 H780.3090909090909 Q784.3090909090909,98 784.3090909090909,102 V112 Q784.3090909090909,116 780.3090909090909,116 H614 Z" fill="#2a78d6"/>
+<text x="792.3" y="112" font-size="13.5" font-weight="700" fill="#1f2328">49.3</text>
+<text x="464" y="157" font-size="14" font-weight="500" fill="#59636e">OpenMed PII Small</text>
+<path d="M614,144 H720.8909090909091 Q724.8909090909091,144 724.8909090909091,148 V158 Q724.8909090909091,162 720.8909090909091,162 H614 Z" fill="#b4bcc6"/>
+<text x="732.9" y="158" font-size="13.5" font-weight="400" fill="#59636e">32.1</text>
+<text x="464" y="203" font-size="14" font-weight="500" fill="#59636e">Piiranha-v1</text>
+<path d="M614,190 H653.8727272727273 Q657.8727272727273,190 657.8727272727273,194 V204 Q657.8727272727273,208 653.8727272727273,208 H614 Z" fill="#b4bcc6"/>
+<text x="665.9" y="204" font-size="13.5" font-weight="400" fill="#59636e">12.7</text>
+<text x="464" y="249" font-size="14" font-weight="500" fill="#59636e">OpenMed PII Large</text>
+<path d="M614,236 H626.2363636363636 Q630.2363636363636,236 630.2363636363636,240 V250 Q630.2363636363636,254 626.2363636363636,254 H614 Z" fill="#b4bcc6"/>
+<text x="638.2" y="250" font-size="13.5" font-weight="400" fill="#59636e">4.7</text>
+<line x1="440" y1="28" x2="440" y2="250" stroke="#eaeef2"/>
+<text x="32" y="278" font-size="12" fill="#818b98">Same 300 texts on CPU for every model, batches of 32, up to 512 tokens, fp32. Parameters include embeddings.</text>
+</svg>

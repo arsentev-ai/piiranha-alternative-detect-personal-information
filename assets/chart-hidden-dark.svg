@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="583" viewBox="0 0 880 583" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" role="img" aria-label="Share of personal data hidden on five test sets: this model, OpenMed PII Small and piiranha-v1">
+<rect x="0.5" y="0.5" width="879" height="582" rx="12" fill="#0d1117" stroke="#30363d"/>
+<text x="32" y="46" font-size="21" font-weight="700" fill="#f0f3f6">Share of personal data hidden</text>
+<text x="32" y="72" font-size="14" fill="#b0b8c1">Higher is better. A span counts as hidden when ≥ 90% of its characters are masked.</text>
+<rect x="32" y="94" width="14" height="14" rx="3" fill="#3987e5"/>
+<text x="53" y="106" font-size="14" font-weight="700" fill="#f0f3f6">This model</text>
+<text x="142.0" y="106" font-size="13" fill="#7d8590">71M · MIT</text>
+<rect x="235.0" y="94" width="14" height="14" rx="3" fill="#199e70"/>
+<text x="256.0" y="106" font-size="14" font-weight="500" fill="#f0f3f6">OpenMed PII Small</text>
+<text x="396.3" y="106" font-size="13" fill="#7d8590">141M · Apache-2.0</text>
+<rect x="545.3" y="94" width="14" height="14" rx="3" fill="#d95926"/>
+<text x="566.3" y="106" font-size="14" font-weight="500" fill="#f0f3f6">Piiranha-v1</text>
+<text x="659.1999999999999" y="106" font-size="13" fill="#7d8590">278M · non-commercial</text>
+<line x1="236.0" y1="124" x2="236.0" y2="497" stroke="#21262d" stroke-width="1"/>
+<text x="236.0" y="515" font-size="12" fill="#7d8590" text-anchor="middle">0</text>
+<line x1="374.5" y1="124" x2="374.5" y2="497" stroke="#21262d" stroke-width="1"/>
+<text x="374.5" y="515" font-size="12" fill="#7d8590" text-anchor="middle">0.25</text>
+<line x1="513.0" y1="124" x2="513.0" y2="497" stroke="#21262d" stroke-width="1"/>
+<text x="513.0" y="515" font-size="12" fill="#7d8590" text-anchor="middle">0.5</text>
+<line x1="651.5" y1="124" x2="651.5" y2="497" stroke="#21262d" stroke-width="1"/>
+<text x="651.5" y="515" font-size="12" fill="#7d8590" text-anchor="middle">0.75</text>
+<line x1="790.0" y1="124" x2="790.0" y2="497" stroke="#21262d" stroke-width="1"/>
+<text x="790.0" y="515" font-size="12" fill="#7d8590" text-anchor="middle">1</text>
+<text x="32" y="155.5" font-size="14" font-weight="600" fill="#f0f3f6">NVIDIA Nemotron-PII</text>
+<text x="32" y="172.5" font-size="12" fill="#7d8590">test</text>
+<path d="M236,132 H781.6234 Q785.6234,132 785.6234,136 V143 Q785.6234,147 781.6234,147 H236 Z" fill="#3987e5"/>
+<text x="792.6" y="144" font-size="12.5" font-weight="700" fill="#f0f3f6">0.992</text>
+<path d="M236,150 H777.136 Q781.136,150 781.136,154 V161 Q781.136,165 777.136,165 H236 Z" fill="#199e70"/>
+<text x="788.1" y="162" font-size="12.5" font-weight="400" fill="#b0b8c1">0.984*</text>
+<path d="M236,168 H598.9141999999999 Q602.9141999999999,168 602.9141999999999,172 V179 Q602.9141999999999,183 598.9141999999999,183 H236 Z" fill="#d95926"/>
+<text x="609.9" y="180" font-size="12.5" font-weight="400" fill="#b0b8c1">0.662</text>
+<text x="32" y="232.5" font-size="14" font-weight="600" fill="#f0f3f6">Gretel PII masking EN</text>
+<text x="32" y="249.5" font-size="12" fill="#7d8590">test</text>
+<path d="M236,209 H782.8976 Q786.8976,209 786.8976,213 V220 Q786.8976,224 782.8976,224 H236 Z" fill="#3987e5"/>
+<text x="793.9" y="221" font-size="12.5" font-weight="700" fill="#f0f3f6">0.994†</text>
+<path d="M236,227 H723.7303999999999 Q727.7303999999999,227 727.7303999999999,231 V238 Q727.7303999999999,242 723.7303999999999,242 H236 Z" fill="#199e70"/>
+<text x="734.7" y="239" font-size="12.5" font-weight="400" fill="#b0b8c1">0.888</text>
+<path d="M236,245 H526.2848 Q530.2848,245 530.2848,249 V256 Q530.2848,260 526.2848,260 H236 Z" fill="#d95926"/>
+<text x="537.3" y="257" font-size="12.5" font-weight="400" fill="#b0b8c1">0.531</text>
+<text x="32" y="309.5" font-size="14" font-weight="600" fill="#f0f3f6">Gretel PII finance</text>
+<text x="32" y="326.5" font-size="12" fill="#7d8590">test, English</text>
+<path d="M236,286 H741.2922 Q745.2922,286 745.2922,290 V297 Q745.2922,301 741.2922,301 H236 Z" fill="#3987e5"/>
+<text x="752.3" y="298" font-size="12.5" font-weight="700" fill="#f0f3f6">0.919†</text>
+<path d="M236,304 H628.2208 Q632.2208,304 632.2208,308 V315 Q632.2208,319 628.2208,319 H236 Z" fill="#199e70"/>
+<text x="639.2" y="316" font-size="12.5" font-weight="400" fill="#b0b8c1">0.715</text>
+<path d="M236,322 H445.4008 Q449.4008,322 449.4008,326 V333 Q449.4008,337 445.4008,337 H236 Z" fill="#d95926"/>
+<text x="456.4" y="334" font-size="12.5" font-weight="400" fill="#b0b8c1">0.385</text>
+<text x="32" y="386.5" font-size="14" font-weight="600" fill="#f0f3f6">ai4privacy PII 400k</text>
+<text x="32" y="403.5" font-size="12" fill="#7d8590">validation, English</text>
+<path d="M236,363 H690.1025999999999 Q694.1025999999999,363 694.1025999999999,367 V374 Q694.1025999999999,378 690.1025999999999,378 H236 Z" fill="#3987e5"/>
+<text x="701.1" y="375" font-size="12.5" font-weight="700" fill="#f0f3f6">0.827</text>
+<path d="M236,381 H689.2716 Q693.2716,381 693.2716,385 V392 Q693.2716,396 689.2716,396 H236 Z" fill="#199e70"/>
+<text x="700.3" y="393" font-size="12.5" font-weight="400" fill="#b0b8c1">0.825</text>
+<path d="M236,399 H756.5272 Q760.5272,399 760.5272,403 V410 Q760.5272,414 756.5272,414 H236 Z" fill="#d95926"/>
+<text x="767.5" y="411" font-size="12.5" font-weight="400" fill="#b0b8c1">0.947*</text>
+<text x="32" y="463.5" font-size="14" font-weight="600" fill="#f0f3f6">New held-out test</text>
+<text x="32" y="480.5" font-size="12" fill="#7d8590">725 business texts</text>
+<path d="M236,440 H783.2854 Q787.2854,440 787.2854,444 V451 Q787.2854,455 783.2854,455 H236 Z" fill="#3987e5"/>
+<text x="794.3" y="452" font-size="12.5" font-weight="700" fill="#f0f3f6">0.995</text>
+<path d="M236,458 H764.671 Q768.671,458 768.671,462 V469 Q768.671,473 764.671,473 H236 Z" fill="#199e70"/>
+<text x="775.7" y="470" font-size="12.5" font-weight="400" fill="#b0b8c1">0.962</text>
+<path d="M236,476 H529.498 Q533.498,476 533.498,480 V487 Q533.498,491 529.498,491 H236 Z" fill="#d95926"/>
+<text x="540.5" y="488" font-size="12.5" font-weight="400" fill="#b0b8c1">0.537</text>
+<text x="32" y="545" font-size="12" fill="#7d8590">* that model was trained on this dataset, so the score is not a held-out result for it.</text>
+<text x="32" y="564" font-size="12" fill="#7d8590">† this model saw the training split of this dataset (never its test split); the other two did not. OpenMed PII Large: see the table.</text>
+</svg>
