@@ -8,7 +8,7 @@
   <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-d6ac54?labelColor=16203a&logo=python&logoColor=white">
   <img alt="Transformers token-classification" src="https://img.shields.io/badge/%F0%9F%A4%97%20transformers-token--classification-d6ac54?labelColor=16203a">
   <img alt="71M parameters" src="https://img.shields.io/badge/size-71M%20params-d6ac54?labelColor=16203a">
-  <!-- TODO-DOI: add the Zenodo DOI badge here after the release -->
+  <a href="https://doi.org/10.5281/zenodo.25155040"><img alt="DOI 10.5281/zenodo.25155040" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25155040-d6ac54?labelColor=16203a"></a>
 </p>
 
 # PII Detector — open MIT alternative to Piiranha-v1
@@ -230,11 +230,11 @@ python evaluate.py --shared
   author={Arsentev, Evgenii},
   year={2026},
   howpublished={\url{https://huggingface.co/arsentev-ai/piiranha-alternative-detect-personal-information}},
-  note={DOI: TODO-DOI}
+  doi={10.5281/zenodo.25155040}
 }
 ```
 
-TODO-DOI: the Zenodo DOI will be added here after the release.
+DOI: [10.5281/zenodo.25155040](https://doi.org/10.5281/zenodo.25155040)
 
 ## Author
 

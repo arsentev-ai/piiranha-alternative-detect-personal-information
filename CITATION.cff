@@ -9,7 +9,8 @@ authors:
     orcid: "https://orcid.org/0000-0002-9120-7298"
     website: "https://arsentev.ai"
 version: "1.0.0"
-# TODO-DOI: add "doi:" and "date-released:" after the Zenodo release
+doi: "10.5281/zenodo.25155040"
+date-released: "2026-12-13"
 license: MIT
 repository-code: "https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information"
 url: "https://huggingface.co/arsentev-ai/piiranha-alternative-detect-personal-information"
