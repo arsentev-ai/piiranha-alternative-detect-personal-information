@@ -1,0 +1,22 @@
+name: Independent benchmark result
+description: Share a re-run of evaluate.py or a test on your own data, including results that disagree with ours
+labels: ["benchmark"]
+body:
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and data
+      description: The exact command, test set (public name or a description of your own data), hardware.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes

@@ -1,0 +1,29 @@
+name: False positive
+description: The model masked text that is not personal data
+labels: ["false-positive"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Use made-up data only.** Never paste real personal data."
+  - type: textarea
+    id: text
+    attributes:
+      label: Input text
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What was masked by mistake
+      description: The span(s) and the type the model gave them, e.g. `Order 4471 -> ACCOUNT_NUMBER`.
+    validations:
+      required: true
+  - type: input
+    id: score
+    attributes:
+      label: Score of the wrong span(s)
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Model version (see CHANGELOG), transformers and torch versions, pipeline settings.

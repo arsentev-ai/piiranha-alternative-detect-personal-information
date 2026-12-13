@@ -4,18 +4,39 @@
 
 <p align="center">
   <a href="https://huggingface.co/arsentev-ai/piiranha-alternative-detect-personal-information"><img alt="Model on Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-piiranha--alternative--detect--personal--information-d6ac54?labelColor=16203a"></a>
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-d6ac54?labelColor=16203a"></a>
-  <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-d6ac54?labelColor=16203a&logo=python&logoColor=white">
-  <img alt="Transformers token-classification" src="https://img.shields.io/badge/%F0%9F%A4%97%20transformers-token--classification-d6ac54?labelColor=16203a">
+  <a href="LICENSE"><img alt="License: MIT for code and weights" src="https://img.shields.io/badge/license-MIT%20(code%20%2B%20weights)-d6ac54?labelColor=16203a"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-d6ac54?labelColor=16203a"></a>
+  <img alt="Language: English" src="https://img.shields.io/badge/language-English-d6ac54?labelColor=16203a">
   <img alt="71M parameters" src="https://img.shields.io/badge/size-71M%20params-d6ac54?labelColor=16203a">
+  <img alt="Weights: safetensors" src="https://img.shields.io/badge/weights-safetensors-d6ac54?labelColor=16203a">
+  <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-d6ac54?labelColor=16203a&logo=python&logoColor=white">
   <a href="https://doi.org/10.5281/zenodo.25155040"><img alt="DOI 10.5281/zenodo.25155040" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25155040-d6ac54?labelColor=16203a"></a>
 </p>
 
-# PII Detector — open MIT alternative to Piiranha-v1
+# PII Detector — MIT-licensed alternative to Piiranha-v1 for detecting and redacting personal data
 
-**PII Detector finds and hides personal information in English text: a free, MIT-licensed alternative to [Piiranha-v1](https://huggingface.co/iiiorg/piiranha-v1-detect-personal-information) that is 4× smaller, 3.9× faster on CPU and hides more personal data on four of five test sets.**
+**PII Detector is an open token-classification model (DeBERTa-v3, 71M parameters) that finds 17 types of personal data in English text, so you can redact it before the text reaches logs, analytics, a third-party API or an LLM. It replaces [Piiranha-v1](https://huggingface.co/iiiorg/piiranha-v1-detect-personal-information), which is licensed CC BY-NC-ND 4.0 and cannot be used commercially. Code and weights here are MIT.**
 
-It is a token-classification model (DeBERTa-v3, 71M parameters) that marks 17 types of personal data — names, emails, phone numbers, street addresses, cities, ZIP codes, dates of birth, SSNs, tax IDs, ID and passport numbers, driver's licenses, credit cards, account numbers, usernames, passwords, IP addresses and secrets such as API keys — so you can redact text before it goes to logs, analytics, a third-party API or a language model. Piiranha-v1 is licensed CC BY-NC-ND 4.0 (no commercial use); this model is MIT, free for commercial use.
+**Why use it**
+
+- **Commercial use allowed.** MIT for the code and the weights; Piiranha-v1 is CC BY-NC-ND 4.0 (non-commercial, no derivatives).
+- **Small and fast.** 4× smaller and 3.9× faster on CPU than Piiranha-v1 (71M vs 278M parameters, 49.3 vs 12.7 texts/s); 2× smaller and 1.5× faster than OpenMed PII Small (141M, 32.1 texts/s). Runs on a CPU without a GPU.
+- **Fewer false alarms on the cleanest outside test.** On ai4privacy, which neither this model nor OpenMed was trained on, character-level PII F1 is **0.723** vs 0.675 for OpenMed PII Small (precision 0.626 vs 0.547, recall 0.855 vs 0.883).
+- **Hides more personal data than Piiranha-v1 on 4 of 5 test sets.** The fifth, ai4privacy, is Piiranha-v1's own training data.
+- **17 types including `SECRET` and `IP_ADDRESS`** (API keys, tokens, IPs), which Piiranha-v1 does not have: useful in front of LLM gateways, in log pipelines and in support-ticket tooling.
+
+| | This model | Piiranha-v1 | OpenMed PII Small |
+|---|---|---|---|
+| License | **MIT** | CC BY-NC-ND 4.0 | Apache-2.0 |
+| Parameters | **71M** | 278M | 141M |
+| CPU speed, texts/s | **49.3** | 12.7 | 32.1 |
+| PII F1, ai4privacy | 0.723 | 0.955\* | 0.675 |
+| PII F1, Nemotron-PII | 0.994‡ | 0.724 | 0.986\* |
+| Secrets and IP addresses | yes | no | yes |
+
+\* That model was trained on this dataset. ‡ This model was trained on the training split of this dataset (scored on its test split). Full results, with precision and recall and notes on who trained on what, are in [Benchmarks](#benchmarks).
+
+English only. Like any statistical detector it misses some spans: in production, pair it with patterns for structured numbers ([recommended setup](#use-in-production)) and do not use it as the only compliance control ([limitations](#limitations)).
 
 <p align="center">
   <picture>
@@ -23,21 +44,6 @@ It is a token-classification model (DeBERTa-v3, 71M parameters) that marks 17 ty
     <img alt="Share of personal data hidden on five test sets. This model: 0.992, 0.994, 0.919, 0.827, 0.995. OpenMed PII Small: 0.984, 0.888, 0.715, 0.825, 0.962. Piiranha-v1: 0.662, 0.531, 0.385, 0.947, 0.537." src="assets/chart-hidden-light.svg" width="100%">
   </picture>
 </p>
-
----
-
-## At a glance
-
-| | |
-|---|---|
-| **Task** | Token classification: detect and redact personal data (PII) |
-| **Types** | 17: `NAME` `EMAIL` `PHONE` `STREET_ADDRESS` `CITY` `ZIPCODE` `DATE_OF_BIRTH` `SSN` `TAX_ID` `ID_NUMBER` `DRIVER_LICENSE` `CREDIT_CARD` `ACCOUNT_NUMBER` `USERNAME` `PASSWORD` `IP_ADDRESS` `SECRET` |
-| **Language** | English |
-| **Size** | 71M parameters (DeBERTa-v3-xsmall, 12 layers, hidden size 384) |
-| **Speed** | 49.3 texts/s on CPU (8 threads), 331 texts/s on GPU |
-| **Context** | 512 tokens per window; longer texts are handled with a sliding window (`stride`) |
-| **License** | MIT — commercial use allowed |
-| **Works with** | 🤗 Transformers `pipeline("token-classification")`, PyTorch, safetensors |
 
 ---
 
@@ -111,45 +117,75 @@ Real outputs of the model (all people, numbers and addresses below are made up):
 
 ---
 
-## Comparison with other open PII models
+## Benchmarks
 
-Share of personal-data spans hidden (higher is better):
+**Metrics.** *Hidden*: share of gold personal-data spans that end up masked; a span counts as hidden when at least 90% of its non-space characters are predicted as personal data of any type (a recall-style metric: it does not check the type and does not penalize extra masking). *Precision / recall / F1*: character level, "personal data or not", spaces ignored; precision drops when the model masks text that is not personal data. *Type F1*: character-level F1 per type, averaged over the types present in the set (macro). All test sets were scored once, on fixed parts, with the same code for every model ([`evaluate.py`](evaluate.py)); raw numbers are in [`results.json`](results.json).
 
-| Model | Params | CPU texts/s | GPU texts/s | Nemotron-PII | Gretel EN | Gretel finance | ai4privacy | Held-out test | License |
-|---|---|---|---|---|---|---|---|---|---|
-| **This model** | **71M** | **49.3** | **331** | **0.992** | **0.994**† | **0.919**† | 0.827 | **0.995** | **MIT** |
-| [OpenMed PII Small](https://huggingface.co/OpenMed/OpenMed-PII-SuperClinical-Small-44M-v1) | 141M | 32.1 | 242 | 0.984\* | 0.888 | 0.715 | 0.825 | 0.962 | Apache-2.0 |
-| [OpenMed PII Large](https://huggingface.co/OpenMed/OpenMed-PII-SuperClinical-Large-434M-v1) | 434M | 4.7 | 39 | 0.979\* | 0.869 | 0.677 | 0.771 | 0.941 | Apache-2.0 |
-| [Piiranha-v1](https://huggingface.co/iiiorg/piiranha-v1-detect-personal-information) | 278M | 12.7 | 116 | 0.662 | 0.531 | 0.385 | **0.947**\* | 0.537 | CC BY-NC-ND 4.0 |
+Who trained on what: **Piiranha-v1** was trained on ai4privacy. **OpenMed PII** models were trained on NVIDIA Nemotron-PII. **This model** was trained on the training splits of Nemotron-PII, Gretel PII EN and Gretel PII finance plus synthetic business texts ([data and licenses](#data-and-licenses)); it never saw any test split, and it never saw ai4privacy.
 
-\* That model was trained on this dataset, so the score is not a held-out result for it. † This model saw the training split of this dataset (never its test split); the other models did not, so part of the gap comes from data, not only from the model.
+### 1. Outside this model's training data: ai4privacy (cleanest comparison)
 
-A span counts as hidden when at least 90% of its non-space characters are marked as personal data of any type. Test sets: NVIDIA Nemotron-PII test (5,000 texts), Gretel PII masking EN v1 test (5,000), Gretel synthetic PII finance test, English (1,481), ai4privacy pii-masking-400k validation, English (5,000), and a new held-out test of 725 English business texts (see Limitations). Speed: the same texts for every model, batches of 32, up to 512 tokens, fp32; CPU with 8 threads (300 texts), one GPU (1,000 texts). Parameters include embeddings.
+ai4privacy pii-masking-400k, validation, English: 5,000 texts, 5,864 spans. Neither this model nor OpenMed was trained on it.
+
+| Model | Hidden | Precision | Recall | F1 | Type F1 |
+|---|---|---|---|---|---|
+| **This model** | **0.827** | **0.626** | 0.855 | **0.723** | **0.623** |
+| OpenMed PII Small | 0.825 | 0.547 | **0.883** | 0.675 | 0.536 |
+| OpenMed PII Large | 0.771 | 0.560 | 0.821 | 0.666 | 0.553 |
+| Piiranha-v1 \* | 0.947 | 0.957 | 0.953 | 0.955 | 0.898 |
+
+\* Piiranha-v1 was trained on ai4privacy, so this is not a held-out result for it. Among the models that did not train on it, this model has the best hidden share, precision, F1 and type F1; OpenMed PII Small has slightly higher character recall. Weak types on this set are listed in [per-type scores](#performance-by-pii-type) and [limitations](#limitations).
+
+### 2. Nemotron-PII: both this model and OpenMed trained on its training split
+
+NVIDIA Nemotron-PII, test: 5,000 texts, 22,739 spans.
+
+| Model | Hidden | Precision | Recall | F1 | Type F1 |
+|---|---|---|---|---|---|
+| **This model** ‡ | **0.992** | **0.993** | **0.995** | **0.994** | **0.983** |
+| OpenMed PII Small \* | 0.984 | 0.980 | 0.991 | 0.986 | 0.963 |
+| OpenMed PII Large \* | 0.979 | 0.986 | 0.987 | 0.987 | 0.966 |
+| Piiranha-v1 | 0.662 | 0.899 | 0.605 | 0.724 | 0.616 |
+
+‡ / \* trained on the training split of this dataset (all models are scored on its test split). This is a fair comparison between this model and OpenMed, but in-domain for both; Piiranha-v1 never saw this data.
+
+### 3. In-domain for this model only: Gretel sets and the held-out business test
+
+This model saw the training splits of the two Gretel sets (never their test splits); the other models did not, so part of the lead here comes from data, not only from the model. The held-out business test (725 English texts) was written for this evaluation by the same generator family as part of the training texts: 0 exact and 0 near-duplicate overlaps with training, but it is not public.
+
+| Model | Gretel EN: hidden / F1 | Gretel finance: hidden / F1 | Held-out business: hidden / F1 |
+|---|---|---|---|
+| **This model** ‡ | **0.994** / **0.995** | **0.919** / **0.941** | **0.995** / **0.997** |
+| OpenMed PII Small | 0.888 / 0.946 | 0.715 / 0.796 | 0.962 / 0.980 |
+| OpenMed PII Large | 0.869 / 0.940 | 0.677 / 0.826 | 0.941 / 0.976 |
+| Piiranha-v1 | 0.531 / 0.740 | 0.385 / 0.676 | 0.537 / 0.751 |
+
+Test sets: Gretel PII masking EN v1 test (5,000 texts, 19,053 spans), Gretel synthetic PII finance test, English (1,481 texts, 4,982 spans), held-out business test (725 texts, 2,026 spans).
 
 <details>
-<summary><b>Two more metrics: character-level PII F1 and type accuracy</b></summary>
+<summary><b>Precision, recall and type F1 on the in-domain sets</b></summary>
 
-Character-level F1 of "personal data or not" (counts over-masking as well as misses):
-
-| Model | Nemotron-PII | Gretel PII EN | Gretel PII finance | ai4privacy | New held-out test |
-|---|---|---|---|---|---|
-| **This model** | **0.994** | **0.995** | **0.941** | 0.723 | **0.997** |
-| OpenMed PII Small | 0.986 | 0.946 | 0.796 | 0.675 | 0.980 |
-| OpenMed PII Large | 0.987 | 0.940 | 0.826 | 0.666 | 0.976 |
-| Piiranha-v1 | 0.724 | 0.740 | 0.676 | **0.955** | 0.751 |
-
-Type accuracy: character-level F1 per type, averaged over the types present in the test set (macro-F1):
-
-| Model | Nemotron-PII | Gretel PII EN | Gretel PII finance | ai4privacy | New held-out test |
-|---|---|---|---|---|---|
-| **This model** | **0.983** | **0.971** | **0.907** | 0.623 | **0.994** |
-| OpenMed PII Small | 0.963 | 0.764 | 0.523 | 0.536 | 0.875 |
-| OpenMed PII Large | 0.966 | 0.773 | 0.621 | 0.553 | 0.866 |
-| Piiranha-v1 | 0.616 | 0.466 | 0.477 | **0.898** | 0.587 |
+| Model | Gretel EN P / R / type F1 | Gretel finance P / R / type F1 | Held-out business P / R / type F1 |
+|---|---|---|---|
+| **This model** | 0.994 / 0.996 / 0.971 | 0.941 / 0.940 / 0.907 | 0.998 / 0.996 / 0.994 |
+| OpenMed PII Small | 0.960 / 0.932 / 0.764 | 0.762 / 0.833 / 0.523 | 0.984 / 0.977 / 0.875 |
+| OpenMed PII Large | 0.959 / 0.921 / 0.773 | 0.829 / 0.822 / 0.621 | 0.989 / 0.963 / 0.866 |
+| Piiranha-v1 | 0.952 / 0.605 / 0.466 | 0.843 / 0.564 / 0.477 | 0.979 / 0.610 / 0.587 |
 
 Piiranha-v1 has no `IP_ADDRESS` and `SECRET` types. Scores on the 15 types it shares with this model are in [`results.json`](results.json) (`shared_15_types`); they do not change the picture.
 
 </details>
+
+### Size and speed
+
+| Model | Parameters | CPU texts/s | GPU texts/s | License |
+|---|---|---|---|---|
+| **This model** | **71M** | **49.3** | **331** | **MIT** |
+| [OpenMed PII Small](https://huggingface.co/OpenMed/OpenMed-PII-SuperClinical-Small-44M-v1) | 141M | 32.1 | 242 | Apache-2.0 |
+| [Piiranha-v1](https://huggingface.co/iiiorg/piiranha-v1-detect-personal-information) | 278M | 12.7 | 116 | CC BY-NC-ND 4.0 |
+| [OpenMed PII Large](https://huggingface.co/OpenMed/OpenMed-PII-SuperClinical-Large-434M-v1) | 434M | 4.7 | 39 | Apache-2.0 |
+
+Speed: the same texts for every model, batches of 32, up to 512 tokens, fp32; CPU with 8 threads (300 texts), one GPU (1,000 texts). Parameters include embeddings.
 
 <p align="center">
   <picture>
@@ -157,6 +193,112 @@ Piiranha-v1 has no `IP_ADDRESS` and `SECRET` types. Scores on the 15 types it sh
     <img alt="Size: this model 71M parameters, OpenMed PII Small 141M, Piiranha-v1 278M, OpenMed PII Large 434M. CPU speed: 49.3, 32.1, 12.7 and 4.7 texts per second." src="assets/chart-size-speed-light.svg" width="100%">
   </picture>
 </p>
+
+
+---
+
+## Use in production
+
+Recommended setup: **this model for context-dependent data** (names, addresses, emails, usernames, passwords, secrets, IPs) **plus deterministic patterns for structured numbers** that have a checksum or fixed format (payment cards with the Luhn check, IBANs). A miss by either side is then covered by the other. [Presidio](https://github.com/microsoft/presidio)'s pattern recognizers can play the same role as the regexes below.
+
+[`examples/hybrid_redact.py`](examples/hybrid_redact.py) merges the model's spans with pattern matches:
+
+```bash
+python examples/hybrid_redact.py
+```
+
+```text
+Refund to card [CREDIT_CARD] for [NAME], account [ACCOUNT_NUMBER].
+Ticket from user [USERNAME] ([IP_ADDRESS]): my API key [SECRET] stopped working.
+```
+
+For texts longer than 512 tokens keep `stride=128` in the pipeline (as in the examples). Review the output before using it for legal or compliance redaction.
+
+## Test on your own data
+
+Redact a CSV and see what was found, per type ([`examples/sample.csv`](examples/sample.csv) has three made-up rows; use `--column` for your own column name):
+
+```bash
+python examples/redact_csv.py examples/sample.csv --column text
+```
+
+```text
+3 rows -> examples/sample_redacted.csv
+  NAME            2
+  PHONE           1
+  EMAIL           1
+  DATE_OF_BIRTH   1
+  SSN             1
+  USERNAME        1
+  PASSWORD        1
+```
+
+To measure precision, recall and F1 on texts you have labeled, save them as JSON lines, one `{"text": ..., "spans": [[start, end, "TYPE"], ...]}` per line with the 17 type names above, and run:
+
+```bash
+python evaluate.py --sets my_set.jsonl
+python evaluate.py --sets my_set.jsonl --model iiiorg/piiranha-v1-detect-personal-information   # compare
+```
+
+## Reproduce in one command
+
+```bash
+pip install -r requirements.txt && python evaluate.py
+```
+
+[`evaluate.py`](evaluate.py) downloads the model and the four public test sets from Hugging Face, takes the same fixed parts as in the tables and prints, for each set (numbers should match to within 0.001):
+
+```text
+test set                                        texts   spans  hidden  PII-P   PII-R   PII-F1  type-F1
+NVIDIA Nemotron-PII, test                        5000   22739  0.992   0.993   0.995   0.994   0.983
+Gretel PII masking EN v1, test                   5000   19053  0.994   0.994   0.996   0.995   0.971
+Gretel synthetic PII finance, test (EN)          1481    4982  0.919   0.941   0.940   0.941   0.907
+ai4privacy pii-masking-400k, validation (EN)     5000    5864  0.827   0.626   0.855   0.723   0.623
+```
+
+The same script scores other models on the same parts:
+
+```bash
+python evaluate.py --model iiiorg/piiranha-v1-detect-personal-information
+python evaluate.py --model OpenMed/OpenMed-PII-SuperClinical-Small-44M-v1
+python evaluate.py --shared        # only the 15 types Piiranha-v1 also has
+```
+
+On a GPU the full run takes minutes; on a CPU, an hour or more. The tables were scored on a GPU with bfloat16; a CPU run in float32 gives the same numbers to within 0.001 (for example Gretel PII finance hidden 0.920 instead of 0.919, ai4privacy F1 0.722 instead of 0.723). The held-out business test is not public, so it is not part of this run.
+
+**Independent re-checks are welcome.** If you run `evaluate.py`, test on your own data or compare with another model, please [open an issue](https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information/issues/new/choose) with the output, including results that disagree with ours.
+
+## Requirements
+
+| | |
+|---|---|
+| Python | 3.9+ |
+| Libraries | `transformers>=4.56`, `torch`, `sentencepiece` (`datasets`, `numpy` for `evaluate.py`); tested with Transformers 5.26 and PyTorch 2.15 |
+| Weights | 283 MB, `model.safetensors` (fp32); loading does not run pickled code |
+| SHA-256 of weights | `4cf73959ced9f8a983202271a22cd7c8d1b77954fc90986082771d9ff8bf4491` |
+| CPU | 49.3 texts/s with 8 threads (batches of 32, up to 512 tokens, fp32) |
+| GPU | 331 texts/s on one GPU, same settings |
+| Context | 512 tokens per window; longer texts with a sliding window (`stride`) |
+
+## Data and licenses
+
+| Data | Use | Split | License |
+|---|---|---|---|
+| [nvidia/Nemotron-PII](https://huggingface.co/datasets/nvidia/Nemotron-PII) | training | train | CC BY 4.0 |
+| [gretelai/gretel-pii-masking-en-v1](https://huggingface.co/datasets/gretelai/gretel-pii-masking-en-v1) | training | train | Apache-2.0 |
+| [gretelai/synthetic_pii_finance_multilingual](https://huggingface.co/datasets/gretelai/synthetic_pii_finance_multilingual) | training | train, English only | Apache-2.0 |
+| Synthetic English business texts written for this model with a language model | training | 3,997 texts | not published |
+| [ai4privacy/pii-masking-400k](https://huggingface.co/datasets/ai4privacy/pii-masking-400k) | evaluation only (its license does not allow training) | validation, English | see dataset |
+| Base model [microsoft/deberta-v3-xsmall](https://huggingface.co/microsoft/deberta-v3-xsmall) | starting weights | — | MIT |
+
+Test splits of all datasets were used only for the final evaluation, once. **Code and weights of this model: MIT.** The training recipe is not published.
+
+## Model details
+
+- Architecture: DeBERTa-v3 (`microsoft/deberta-v3-xsmall`, MIT), 12 layers, hidden size 384, 70.7M parameters including embeddings, with a token-classification head.
+- Labels: `O` plus 17 types: `NAME` `EMAIL` `PHONE` `STREET_ADDRESS` `CITY` `ZIPCODE` `DATE_OF_BIRTH` `SSN` `TAX_ID` `ID_NUMBER` `DRIVER_LICENSE` `CREDIT_CARD` `ACCOUNT_NUMBER` `USERNAME` `PASSWORD` `IP_ADDRESS` `SECRET`. One label per token (no B-/I- prefixes); `aggregation_strategy="simple"` joins neighboring tokens of the same type into one span.
+- Language: English.
+- Frameworks: PyTorch, Hugging Face Transformers (safetensors weights).
 
 ---
 
@@ -186,41 +328,21 @@ Character-level F1 of this model per type (— means the type is not labeled in 
 
 On ai4privacy most spans are found (0.827 hidden) but often get a different type than that dataset uses, which is why its per-type scores are lower.
 
----
+## Support and versions
+
+- Current version: **1.0.0** (2026-12-13). Changes are listed in [CHANGELOG.md](CHANGELOG.md); the weights' SHA-256 is in [Requirements](#requirements).
+- Found personal data the model missed, or a false positive? Use the issue forms: [missed PII](https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information/issues/new?template=missed_pii.yml), [false positive](https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information/issues/new?template=false_positive.yml). Use made-up data only.
+- Security problems in the code or published files: see [SECURITY.md](SECURITY.md). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Limitations
 
-- **English only** for now.
-- **ai4privacy is the cleanest outside test** (neither this model nor OpenMed was trained on it). There the share of hidden spans is a tie with OpenMed PII Small (0.827 vs 0.825); this model over-masks less (PII F1 0.72 vs 0.68) and names the type more accurately (0.62 vs 0.54). Piiranha-v1 is best there (0.947) because that dataset is its own training data.
-- **Gretel sets:** this model saw their training splits and OpenMed did not, so part of the lead there comes from data, not only from the model.
-- **The new held-out test** was written by the same generator family as part of the training texts. No text overlaps (0 exact and 0 near-duplicate matches), but part of the lead there may come from that. This test set is not published.
+- **English only.**
+- **Weak types on ai4privacy** (character F1): `ID_NUMBER` 0.161, `ACCOUNT_NUMBER` 0.440, `CREDIT_CARD` 0.471, `ZIPCODE` 0.496, `DRIVER_LICENSE` 0.513, `STREET_ADDRESS` 0.579. On the other test sets (in-domain for this model) the same types score 0.82–1.00. For card, account and ID numbers add patterns, with checksums where the format has one ([Use in production](#use-in-production)).
 - **No type for states, countries or organizations.** In "Springfield, IL 62704" the state code stays visible.
 - **Well-known placeholder names** such as "John Doe", and emails built from them, may be left unmasked; real-looking names are masked.
-- Detection is statistical: it misses some spans and marks some extra text. For legal or compliance redaction, review the output; this model does not by itself make a dataset anonymous.
+- **In-domain advantage:** on Nemotron-PII and the Gretel sets this model saw the training splits; the held-out business test shares a generator family with part of the training texts. The cleanest comparison is ai4privacy.
+- **Not a compliance guarantee.** Detection is statistical: it misses some spans and marks some extra text. Do not use it as the only safeguard for legal or compliance redaction; review the output and keep other controls. This model does not by itself make a dataset anonymous.
 - Independent model, not affiliated with or endorsed by the authors of Piiranha-v1 or OpenMed. They are named here only to describe what this model can replace and how it compares.
-
-## Reproduce the table
-
-```bash
-pip install "transformers>=4.56" torch datasets sentencepiece numpy
-# this model, downloaded from Hugging Face
-python evaluate.py
-# other models on the same test sets
-python evaluate.py --model iiiorg/piiranha-v1-detect-personal-information
-python evaluate.py --model OpenMed/OpenMed-PII-SuperClinical-Small-44M-v1
-# only the 15 types Piiranha-v1 also has
-python evaluate.py --shared
-```
-
-[`evaluate.py`](evaluate.py) downloads the four public test sets, takes the same fixed parts as in the table, runs the model with 512-token windows and prints the share of hidden spans, PII F1 and type macro-F1 for each set. On a GPU the full run takes minutes; on a CPU, an hour or more. The table was scored on a GPU with bfloat16; a CPU run in float32 gives the same numbers to within 0.001 (for example Gretel PII finance 0.920 instead of 0.919, ai4privacy PII F1 0.722 instead of 0.723). The raw numbers for every model we compared, including per-type F1, are in [`results.json`](results.json). The new held-out test is not public; you can score any set of your own in the same format with `python evaluate.py --sets my_set.jsonl` (one `{"text": ..., "spans": [[start, end, "TYPE"], ...]}` per line).
-
-## Model details
-
-- Architecture: DeBERTa-v3 (`microsoft/deberta-v3-xsmall`, MIT), 12 layers, hidden size 384, 70.7M parameters including embeddings, with a token-classification head.
-- Labels: `O` plus the 17 types above, one label per token (no B-/I- prefixes); `aggregation_strategy="simple"` joins neighboring tokens of the same type into one span.
-- Training data: open-licensed data only.
-- Language: English.
-- Frameworks: PyTorch, Hugging Face Transformers (safetensors weights). Tested with Transformers 5.26 and PyTorch 2.15.
 
 ## Citation
 
@@ -229,6 +351,7 @@ python evaluate.py --shared
   title={PII Detector: an open MIT-licensed alternative to Piiranha-v1 for detecting personal information},
   author={Arsentev, Evgenii},
   year={2026},
+  version={1.0.0},
   howpublished={\url{https://huggingface.co/arsentev-ai/piiranha-alternative-detect-personal-information}},
   doi={10.5281/zenodo.25155040}
 }
@@ -242,6 +365,6 @@ DOI: [10.5281/zenodo.25155040](https://doi.org/10.5281/zenodo.25155040)
 
 ## License
 
-[MIT](LICENSE): the model weights and the code. Commercial and non-commercial use, modification and redistribution are allowed. The base model `microsoft/deberta-v3-xsmall` is MIT as well.
+[MIT](LICENSE) for both the **model weights** and the **code**: commercial and non-commercial use, modification and redistribution are allowed. The same MIT license is declared on the [Hugging Face model card](https://huggingface.co/arsentev-ai/piiranha-alternative-detect-personal-information). The base model `microsoft/deberta-v3-xsmall` is MIT as well.
 
 The model is provided "as is", without warranty of any kind. You are responsible for making sure your use of the model and of its outputs complies with the laws that apply to you.

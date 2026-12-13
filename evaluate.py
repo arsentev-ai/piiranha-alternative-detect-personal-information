@@ -4,14 +4,15 @@ Downloads the model and the public test sets from Hugging Face, runs the model o
 and prints, per test set:
   - entities masked: share of gold personal-data spans that are hidden (a span counts as hidden
     when at least 90% of its non-space characters are predicted as any PII class);
-  - PII F1: character-level F1 of "personal data or not" (spaces ignored);
+  - PII precision / recall / F1: character-level, "personal data or not" (spaces ignored);
   - type macro-F1: character-level F1 per PII type, averaged over the types present.
 
-    pip install "transformers>=4.40" torch datasets sentencepiece numpy
+    pip install "transformers>=4.56" torch datasets sentencepiece numpy
     python evaluate.py                                                       # this model
     python evaluate.py --model iiiorg/piiranha-v1-detect-personal-information  # piiranha-v1
     python evaluate.py --model OpenMed/OpenMed-PII-SuperClinical-Small-44M-v1
     python evaluate.py --sets gretel_fin                                     # one set only
+    python evaluate.py --sets my_set.jsonl                                   # your own labeled texts
 
 Any token-classification model works: its labels are mapped to the 17 types below by name
 (B-/I- prefixes are ignored). Predictions for types a model does not have are simply absent.
@@ -200,6 +201,7 @@ def score(docs, preds, classes=None):
     f = lambda tp, fp, fn: (2 * tp / (2 * tp + fp + fn)) if tp else 0.0
     pc = {c: f(*per[c]) for c in classes if per[c][0] + per[c][2] > 0}
     return {"entity_masked": ent_found / max(ent_total, 1), "pii_f1": f(tp, fp, fn),
+            "pii_precision": tp / max(tp + fp, 1), "pii_recall": tp / max(tp + fn, 1),
             "macro_f1": float(np.mean(list(pc.values()))) if pc else 0.0, "entities": ent_total,
             "per_class_f1": pc}
 
@@ -216,7 +218,7 @@ def main():
     model = AutoModelForTokenClassification.from_pretrained(a.model, dtype=torch.float32).to(dev).eval()
     lm = model_label_map(model)
     print(f"{a.model}  ({sum(p.numel() for p in model.parameters()) / 1e6:.1f}M parameters, {dev})")
-    print(f"{'test set':46} {'texts':>6} {'spans':>7}  masked  PII-F1  type-F1")
+    print(f"{'test set':46} {'texts':>6} {'spans':>7}  hidden  PII-P   PII-R   PII-F1  type-F1")
     res = {}
     for s in a.sets:
         docs = load_set(s)
@@ -224,7 +226,7 @@ def main():
         preds = predict_chars(model, tok, [d["text"] for d in docs], lm, dev)
         r = score(docs, preds, SHARED if a.shared else None)
         res[s] = dict(r, docs=len(docs), sec=round(time.time() - t0, 1))
-        print(f"{SETS.get(s, s):46} {len(docs):6} {r['entities']:7}  {r['entity_masked']:.3f}   {r['pii_f1']:.3f}   {r['macro_f1']:.3f}", flush=True)
+        print(f"{SETS.get(s, s):46} {len(docs):6} {r['entities']:7}  {r['entity_masked']:.3f}   {r['pii_precision']:.3f}   {r['pii_recall']:.3f}   {r['pii_f1']:.3f}   {r['macro_f1']:.3f}", flush=True)
     if a.json:
         json.dump(res, open(a.json, "w"), indent=1)
 

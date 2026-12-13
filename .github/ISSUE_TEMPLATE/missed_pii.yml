@@ -1,0 +1,31 @@
+name: Missed personal data
+description: The model left personal data unmasked
+labels: ["missed-pii"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Use made-up data only** (names like Jane Roe, 555 phone numbers, example.com emails, test card numbers). Never paste real personal data."
+  - type: textarea
+    id: text
+    attributes:
+      label: Input text
+      description: The text you ran the model on (made-up data).
+    validations:
+      required: true
+  - type: textarea
+    id: missed
+    attributes:
+      label: What was missed
+      description: The span(s) that should have been masked and the type you expect, e.g. `D123-4567-8901 -> DRIVER_LICENSE`.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Model output
+      description: What the pipeline returned (entity_group, word, score, start, end).
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Model version (see CHANGELOG), transformers and torch versions, pipeline settings (stride, aggregation_strategy).
