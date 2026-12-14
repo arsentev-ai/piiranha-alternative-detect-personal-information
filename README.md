@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://huggingface.co/arsentev-ai/piiranha-alternative-detect-personal-information"><img alt="Model on Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-piiranha--alternative--detect--personal--information-d6ac54?labelColor=16203a"></a>
   <a href="LICENSE"><img alt="License: MIT for code and weights" src="https://img.shields.io/badge/license-MIT%20(code%20%2B%20weights)-d6ac54?labelColor=16203a"></a>
-  <a href="CHANGELOG.md"><img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-d6ac54?labelColor=16203a"></a>
+  <a href="CHANGELOG.md"><img alt="Version 1.0.1" src="https://img.shields.io/badge/version-1.0.1-d6ac54?labelColor=16203a"></a>
   <img alt="Language: English" src="https://img.shields.io/badge/language-English-d6ac54?labelColor=16203a">
   <img alt="71M parameters" src="https://img.shields.io/badge/size-71M%20params-d6ac54?labelColor=16203a">
   <img alt="Weights: safetensors" src="https://img.shields.io/badge/weights-safetensors-d6ac54?labelColor=16203a">
@@ -30,11 +30,20 @@
 | License | **MIT** | CC BY-NC-ND 4.0 | Apache-2.0 |
 | Parameters | **71M** | 278M | 141M |
 | CPU speed, texts/s | **49.3** | 12.7 | 32.1 |
-| PII F1, ai4privacy | 0.723 | 0.955\* | 0.675 |
-| PII F1, Nemotron-PII | 0.994‡ | 0.724 | 0.986\* |
 | Secrets and IP addresses | yes | no | yes |
 
-\* That model was trained on this dataset. ‡ This model was trained on the training split of this dataset (scored on its test split). Full results, with precision and recall and notes on who trained on what, are in [Benchmarks](#benchmarks).
+**Accuracy at a glance** (character-level PII F1, with who trained on each set; on ai4privacy this model is best among the models that did not train on it):
+
+| Test set | Seen in training by this model | Seen in training by competitors | This model | OpenMed PII Small | Piiranha-v1 |
+|---|---|---|---|---|---|
+| ai4privacy, validation (cleanest outside test) | no | Piiranha-v1 (its training data) | 0.723 | 0.675 | 0.955 |
+| Nemotron-PII, test | train split only | OpenMed (train split) | **0.994** | 0.986 | 0.724 |
+| Gretel PII EN, test | train split only | no | **0.995** | 0.946 | 0.740 |
+| Gretel PII finance, test (EN) | train split only | no | **0.941** | 0.796 | 0.676 |
+| Held-out business test (725 texts, not public) | no; same generator family as part of training | no | **0.997** | 0.980 | 0.751 |
+| Clean text, no labeled entities (3,896 Wikipedia sentences) | no | — | marks something in 4.0% of sentences, 0.42% of characters ([details](#strict-checks-full-spans-and-clean-text)) | — | — |
+
+Precision, recall, the share of spans hidden and per-type scores are in [Benchmarks](#benchmarks).
 
 English only. Like any statistical detector it misses some spans: in production, pair it with patterns for structured numbers ([recommended setup](#use-in-production)) and do not use it as the only compliance control ([limitations](#limitations)).
 
@@ -105,6 +114,17 @@ detector = pipeline(
 
 The same code is in [`examples/quickstart.py`](examples/quickstart.py).
 
+Pin the exact model revision for production, e.g. Hugging Face commit `bd1febcdd50387aaa91c0a0a3d58726960553652` (2026-12-13, weights 1.0.0; check the downloaded file against the SHA-256 under Requirements):
+
+```python
+detector = pipeline(
+    "token-classification",
+    model="arsentev-ai/piiranha-alternative-detect-personal-information",
+    revision="bd1febcdd50387aaa91c0a0a3d58726960553652",
+    aggregation_strategy="simple",
+)
+```
+
 ## Examples
 
 Real outputs of the model (all people, numbers and addresses below are made up):
@@ -119,7 +139,7 @@ Real outputs of the model (all people, numbers and addresses below are made up):
 
 ## Benchmarks
 
-**Metrics.** *Hidden*: share of gold personal-data spans that end up masked; a span counts as hidden when at least 90% of its non-space characters are predicted as personal data of any type (a recall-style metric: it does not check the type and does not penalize extra masking). *Precision / recall / F1*: character level, "personal data or not", spaces ignored; precision drops when the model masks text that is not personal data. *Type F1*: character-level F1 per type, averaged over the types present in the set (macro). All test sets were scored once, on fixed parts, with the same code for every model ([`evaluate.py`](evaluate.py)); raw numbers are in [`results.json`](results.json).
+**Metrics.** *Hidden*: share of gold personal-data spans that end up masked; a span counts as hidden when at least 90% of its non-space characters are predicted as personal data of any type (a recall-style metric: it does not check the type and does not penalize extra masking). *Fully hidden*: the strict version, 100% of the non-space characters must be masked. *Precision / recall / F1*: character level, "personal data or not", spaces ignored; precision drops when the model masks text that is not personal data. *Type F1*: character-level F1 per type, averaged over the types present in the set (macro). All test sets were scored once, on fixed parts, with the same code for every model ([`evaluate.py`](evaluate.py)); raw numbers are in [`results.json`](results.json).
 
 Who trained on what: **Piiranha-v1** was trained on ai4privacy. **OpenMed PII** models were trained on NVIDIA Nemotron-PII. **This model** was trained on the training splits of Nemotron-PII, Gretel PII EN and Gretel PII finance plus synthetic business texts ([data and licenses](#data-and-licenses)); it never saw any test split, and it never saw ai4privacy.
 
@@ -176,6 +196,21 @@ Piiranha-v1 has no `IP_ADDRESS` and `SECRET` types. Scores on the 15 types it sh
 
 </details>
 
+### Strict checks: full spans and clean text
+
+**Fully hidden spans.** Re-run of [`evaluate.py`](evaluate.py) for v1.0.1 (CPU, float32), this model only:
+
+| Test set | Hidden (≥90% of characters) | Fully hidden (100%) |
+|---|---|---|
+| ai4privacy | 0.827 | 0.824 |
+| Nemotron-PII | 0.992 | 0.992 |
+| Gretel PII EN | 0.994 | 0.994 |
+| Gretel PII finance | 0.920 | 0.916 |
+
+Partially masked spans are rare: the strict number is at most 0.004 lower. Competitors were not re-run for this column.
+
+**False positives on clean text.** [`false_positives.py`](false_positives.py) runs the model on 3,896 sentences from the [Few-NERD](https://huggingface.co/datasets/DFKI-SLT/few-nerd) supervised test split (Wikipedia, CC BY-SA 4.0) that have 10+ tokens and no labeled entity of any kind. Result: something is marked in **157 sentences (4.03%)**, **0.42%** of non-space characters (types: `NAME` 78 sentences, `CITY` 35, `DATE_OF_BIRTH` 18, `ZIPCODE` 11, other types 22). This is an upper bound: in a manual check of the first 40 flagged sentences, 27 contain a person or place name that Few-NERD left unlabeled (e.g. "Chris Wedge was set to direct the proposed film."); 13 are real false alarms, mostly years and dates marked as `DATE_OF_BIRTH` or `ZIPCODE` (e.g. "it was active between 1857 and 1866").
+
 ### Size and speed
 
 | Model | Parameters | CPU texts/s | GPU texts/s | License |
@@ -212,6 +247,21 @@ Refund to card [CREDIT_CARD] for [NAME], account [ACCOUNT_NUMBER].
 Ticket from user [USERNAME] ([IP_ADDRESS]): my API key [SECRET] stopped working.
 ```
 
+**With Presidio.** [`examples/presidio_recognizer.py`](examples/presidio_recognizer.py) plugs the model into [Presidio](https://github.com/microsoft/presidio) as a custom recognizer next to Presidio's own pattern recognizers. It needs no spaCy model download (Presidio's `NoOpNlpEngine`, `presidio-analyzer>=2.2.366`). Real output:
+
+```text
+CREDIT_CARD     '4111-1111-1111-1111'            1.00  CreditCardRecognizer
+PERSON          'Jane Roe'                       1.00  PIIDetector
+IBAN_CODE       'GB82 WEST 1234 5698 7654 32'    1.00  IbanRecognizer
+ACCOUNT_NUMBER  'GB82 WEST 1234 5698 7654 32'    1.00  PIIDetector
+USERNAME        'jroe_test'                      1.00  PIIDetector
+IP_ADDRESS      '10.0.0.12'                      1.00  PIIDetector
+SECRET          'api_key=FAKEKEY0000000000abcd'  1.00  PIIDetector
+MEDICAL_LICENSE 'EY0000000'                      1.00  MedicalLicenseRecognizer
+```
+
+The last line is Presidio's own pattern firing inside the fake key; disable recognizers you do not need with `analyzer.registry.remove_recognizer(...)`. Use `presidio-anonymizer` on these results to mask the text.
+
 For texts longer than 512 tokens keep `stride=128` in the pipeline (as in the examples). Review the output before using it for legal or compliance redaction.
 
 ## Test on your own data
@@ -246,15 +296,17 @@ python evaluate.py --sets my_set.jsonl --model iiiorg/piiranha-v1-detect-persona
 pip install -r requirements.txt && python evaluate.py
 ```
 
-[`evaluate.py`](evaluate.py) downloads the model and the four public test sets from Hugging Face, takes the same fixed parts as in the tables and prints, for each set (numbers should match to within 0.001):
+[`evaluate.py`](evaluate.py) downloads the model and the four public test sets from Hugging Face, takes the same fixed parts as in the tables and prints, for each set (this is the v1.0.1 CPU float32 run with the pinned `requirements.txt`; the tables above came from a GPU bfloat16 run and agree to within 0.001):
 
 ```text
-test set                                        texts   spans  hidden  PII-P   PII-R   PII-F1  type-F1
-NVIDIA Nemotron-PII, test                        5000   22739  0.992   0.993   0.995   0.994   0.983
-Gretel PII masking EN v1, test                   5000   19053  0.994   0.994   0.996   0.995   0.971
-Gretel synthetic PII finance, test (EN)          1481    4982  0.919   0.941   0.940   0.941   0.907
-ai4privacy pii-masking-400k, validation (EN)     5000    5864  0.827   0.626   0.855   0.723   0.623
+test set                                        texts   spans  hidden  full    PII-P   PII-R   PII-F1  type-F1
+NVIDIA Nemotron-PII, test                        5000   22739  0.992   0.992   0.993   0.995   0.994   0.983
+Gretel PII masking EN v1, test                   5000   19053  0.994   0.994   0.993   0.996   0.995   0.971
+Gretel synthetic PII finance, test (EN)          1481    4982  0.920   0.916   0.940   0.940   0.940   0.907
+ai4privacy pii-masking-400k, validation (EN)     5000    5864  0.827   0.824   0.625   0.855   0.722   0.623
 ```
+
+False positives on clean text: `python false_positives.py` (prints the 157 / 3,896 result above).
 
 The same script scores other models on the same parts:
 
@@ -264,16 +316,14 @@ python evaluate.py --model OpenMed/OpenMed-PII-SuperClinical-Small-44M-v1
 python evaluate.py --shared        # only the 15 types Piiranha-v1 also has
 ```
 
-On a GPU the full run takes minutes; on a CPU, an hour or more. The tables were scored on a GPU with bfloat16; a CPU run in float32 gives the same numbers to within 0.001 (for example Gretel PII finance hidden 0.920 instead of 0.919, ai4privacy F1 0.722 instead of 0.723). The held-out business test is not public, so it is not part of this run.
-
-**Independent re-checks are welcome.** If you run `evaluate.py`, test on your own data or compare with another model, please [open an issue](https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information/issues/new/choose) with the output, including results that disagree with ours.
+On a GPU the full run takes minutes; on a CPU, an hour or more (the run above took about 87 minutes on a shared, busy CPU machine). The held-out business test is not public, so it is not part of this run.
 
 ## Requirements
 
 | | |
 |---|---|
 | Python | 3.9+ |
-| Libraries | `transformers>=4.56`, `torch`, `sentencepiece` (`datasets`, `numpy` for `evaluate.py`); tested with Transformers 5.26 and PyTorch 2.15 |
+| Libraries | `transformers>=4.56`, `torch`, `sentencepiece` (`datasets`, `numpy` for `evaluate.py`); exact tested versions in [`requirements.txt`](requirements.txt) (Python 3.14, PyTorch 2.15.0, Transformers 5.27.1) |
 | Weights | 283 MB, `model.safetensors` (fp32); loading does not run pickled code |
 | SHA-256 of weights | `4cf73959ced9f8a983202271a22cd7c8d1b77954fc90986082771d9ff8bf4491` |
 | CPU | 49.3 texts/s with 8 threads (batches of 32, up to 512 tokens, fp32) |
@@ -330,7 +380,7 @@ On ai4privacy most spans are found (0.827 hidden) but often get a different type
 
 ## Support and versions
 
-- Current version: **1.0.0** (2026-12-13). Changes are listed in [CHANGELOG.md](CHANGELOG.md); the weights' SHA-256 is in [Requirements](#requirements).
+- Current version: **1.0.1** (2026-12-14; documentation and tooling, weights unchanged). Changes are listed in [CHANGELOG.md](CHANGELOG.md); the weights' SHA-256 is in [Requirements](#requirements).
 - Found personal data the model missed, or a false positive? Use the issue forms: [missed PII](https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information/issues/new?template=missed_pii.yml), [false positive](https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information/issues/new?template=false_positive.yml). Use made-up data only.
 - Security problems in the code or published files: see [SECURITY.md](SECURITY.md). Contributions: [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -338,11 +388,15 @@ On ai4privacy most spans are found (0.827 hidden) but often get a different type
 
 - **English only.**
 - **Weak types on ai4privacy** (character F1): `ID_NUMBER` 0.161, `ACCOUNT_NUMBER` 0.440, `CREDIT_CARD` 0.471, `ZIPCODE` 0.496, `DRIVER_LICENSE` 0.513, `STREET_ADDRESS` 0.579. On the other test sets (in-domain for this model) the same types score 0.82–1.00. For card, account and ID numbers add patterns, with checksums where the format has one ([Use in production](#use-in-production)).
-- **No type for states, countries or organizations.** In "Springfield, IL 62704" the state code stays visible.
-- **Well-known placeholder names** such as "John Doe", and emails built from them, may be left unmasked; real-looking names are masked.
+- **No type for states, countries or organizations.** In "Springfield, IL 62704" the state code stays visible; in "Acme Corp, 1 Infinite Loop, Cupertino, California, USA" only the street and the city are masked.
+- **Known misses** (real outputs of v1.0.1): in "Please contact John Doe at john.doe@example.com" neither the name nor the email is masked (only the `.` and `@` get marked); in "Example: Joe Bloggs, 123 Main Street, Anytown." the name is masked but the address and town are not. "Jane Doe", "John Smith", "Max Mustermann" and "Richard Roe" are masked.
 - **In-domain advantage:** on Nemotron-PII and the Gretel sets this model saw the training splits; the held-out business test shares a generator family with part of the training texts. The cleanest comparison is ai4privacy.
 - **Not a compliance guarantee.** Detection is statistical: it misses some spans and marks some extra text. Do not use it as the only safeguard for legal or compliance redaction; review the output and keep other controls. This model does not by itself make a dataset anonymous.
 - Independent model, not affiliated with or endorsed by the authors of Piiranha-v1 or OpenMed. They are named here only to describe what this model can replace and how it compares.
+
+## Independent results — send yours
+
+No independent reproductions have been reported yet. If you run `evaluate.py`, `false_positives.py` or test the model on your own data, please file an [independent reproduction / eval report](https://github.com/arsentev-ai/piiranha-alternative-detect-personal-information/issues/new?template=benchmark_result.yml), including results that disagree with ours. Reports will be linked here.
 
 ## Citation
 
@@ -351,7 +405,7 @@ On ai4privacy most spans are found (0.827 hidden) but often get a different type
   title={PII Detector: an open MIT-licensed alternative to Piiranha-v1 for detecting personal information},
   author={Arsentev, Evgenii},
   year={2026},
-  version={1.0.0},
+  version={1.0.1},
   howpublished={\url{https://huggingface.co/arsentev-ai/piiranha-alternative-detect-personal-information}},
   doi={10.5281/zenodo.25155040}
 }

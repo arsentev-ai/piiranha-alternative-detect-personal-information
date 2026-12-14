@@ -1,5 +1,12 @@
-transformers>=4.56
-torch
-sentencepiece
-datasets
-numpy
+# Exact versions used for the v1.0.1 checks (Python 3.14, CPU build of torch).
+# Looser minimum for using the model only: transformers>=4.56, torch, sentencepiece.
+torch==2.15.0
+transformers==5.27.1
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface_hub==2.7.0
+sentencepiece==0.2.3
+datasets==5.2.0
+numpy==2.4.6
+# only for examples/presidio_recognizer.py:
+# presidio-analyzer==2.2.366

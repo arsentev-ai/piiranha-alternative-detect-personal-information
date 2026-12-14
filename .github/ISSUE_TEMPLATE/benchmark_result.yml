@@ -1,22 +1,64 @@
-name: Independent benchmark result
-description: Share a re-run of evaluate.py or a test on your own data, including results that disagree with ours
-labels: ["benchmark"]
+name: Independent reproduction / eval report
+description: You re-ran evaluate.py or false_positives.py, or tested the model on your own data. Results that disagree with ours are especially welcome.
+title: "[Eval report] "
+labels: ["independent-eval"]
 body:
-  - type: textarea
-    id: command
+  - type: markdown
     attributes:
-      label: Command and data
-      description: The exact command, test set (public name or a description of your own data), hardware.
+      value: |
+        Thank you for checking the model independently. Reports are listed in the README under "Independent results".
+        Use public or made-up data only; do not paste real personal data.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What did you run?
+      options:
+        - Reproduction of evaluate.py (public test sets)
+        - Reproduction of false_positives.py (clean text)
+        - My own labeled data
+        - Comparison with another model or tool (Presidio, GLiNER, OpenMed, Piiranha, ...)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Exact command, model revision (commit sha on Hugging Face), library versions (pip freeze for torch, transformers), CPU/GPU.
+      placeholder: |
+        python evaluate.py --sets ai4privacy
+        revision: bd1febcdd50387aaa91c0a0a3d58726960553652
+        torch 2.15.0, transformers 5.27.1, CPU: ...
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data
+      description: Public dataset name and split, or a description of your own data (domain, size, how it was labeled).
     validations:
       required: true
   - type: textarea
     id: output
     attributes:
       label: Output
+      description: Paste the printed table or numbers as they came out.
       render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: agree
+    attributes:
+      label: Do your numbers match the README?
+      options:
+        - Yes, within 0.001
+        - Close (within 0.01)
+        - "No"
+        - Not applicable (own data)
     validations:
       required: true
   - type: textarea
     id: notes
     attributes:
       label: Notes
+      description: Anything surprising, errors in labels, cases the model handles badly. A link to your write-up if you have one.

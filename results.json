@@ -5,7 +5,8 @@
   "pii_f1": "character-level F1 of 'personal data or not', spaces ignored",
   "macro_f1": "character-level F1 per PII type, averaged over the types present in the test set",
   "all_17_types": "scored on all 17 types",
-  "shared_15_types": "scored without IP_ADDRESS and SECRET, which piiranha-v1 does not have"
+  "shared_15_types": "scored without IP_ADDRESS and SECRET, which piiranha-v1 does not have",
+  "entity_masked_full": "strict version of entity_masked: 100% of a span's non-space characters must be predicted as any PII type"
  },
  "test_sets": {
   "nemotron": "nvidia/Nemotron-PII test, 5,000 texts (items 3000-8000 after a seeded shuffle)",
@@ -1115,6 +1116,76 @@
       "macro_f1": 0.6795
      }
     }
+   }
+  }
+ },
+ "v1_0_1_checks": {
+  "note": "re-run for v1.0.1 with the pinned requirements.txt, CPU, float32, this model only (weights unchanged)",
+  "evaluate_py": {
+   "ai4privacy": {
+    "texts": 5000,
+    "spans": 5864,
+    "entity_masked": 0.8274,
+    "entity_masked_full": 0.824,
+    "pii_precision": 0.6254,
+    "pii_recall": 0.8551,
+    "pii_f1": 0.7224,
+    "macro_f1": 0.623
+   },
+   "gretel_fin": {
+    "texts": 1481,
+    "spans": 4982,
+    "entity_masked": 0.9195,
+    "entity_masked_full": 0.9159,
+    "pii_precision": 0.9404,
+    "pii_recall": 0.9399,
+    "pii_f1": 0.9402,
+    "macro_f1": 0.9072
+   },
+   "gretel_en": {
+    "texts": 5000,
+    "spans": 19053,
+    "entity_masked": 0.9944,
+    "entity_masked_full": 0.9942,
+    "pii_precision": 0.9934,
+    "pii_recall": 0.9958,
+    "pii_f1": 0.9946,
+    "macro_f1": 0.9714
+   },
+   "nemotron": {
+    "texts": 5000,
+    "spans": 22739,
+    "entity_masked": 0.9922,
+    "entity_masked_full": 0.992,
+    "pii_precision": 0.9927,
+    "pii_recall": 0.9948,
+    "pii_f1": 0.9937,
+    "macro_f1": 0.9834
+   }
+  },
+  "false_positives_py": {
+   "set": "DFKI-SLT/few-nerd supervised test, sentences with 10+ tokens and no labeled entity",
+   "sentences": 3896,
+   "sentences_with_any_mark": 157,
+   "share_sentences": 0.0403,
+   "chars_marked": 1431,
+   "chars_total_non_space": 340475,
+   "share_chars": 0.0042,
+   "types_by_sentences": {
+    "NAME": 78,
+    "CITY": 35,
+    "DATE_OF_BIRTH": 18,
+    "ZIPCODE": 11,
+    "ID_NUMBER": 9,
+    "USERNAME": 6,
+    "STREET_ADDRESS": 3,
+    "PHONE": 1,
+    "CREDIT_CARD": 1,
+    "SECRET": 1
+   },
+   "manual_check_first_40_flagged": {
+    "unlabeled_person_or_place_name": 27,
+    "real_false_alarm": 13
    }
   }
  }
